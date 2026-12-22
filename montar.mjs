@@ -6,7 +6,7 @@ import fs from "node:fs";
 const DADOS = {
   url: "https://aucarodontologia.com.br",
   whatsapp: "5521997399005",
-  cro: "",        // CRO da Dra. Rafaela, ex.: "CRO-RJ 12345". Obrigatório pelo CFO antes de publicar.
+  cro: "CRO-RJ 33559",        // CRO da Dra. Rafaela, ex.: "CRO-RJ 12345". Obrigatório pelo CFO antes de publicar.
   croClinica: "", // Inscrição da clínica no CRO, se houver.
 };
 
@@ -45,7 +45,7 @@ function schema(i) {
       geo: { "@type": "GeoCoordinates", latitude: -22.98449, longitude: -43.20564 },
       openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" }],
       areaServed: ["Ipanema", "Leblon", "Copacabana", "Gávea", "Jardim Botânico", "Lagoa"], sameAs: ["https://www.instagram.com/drarafaelaaucar"],
-      employee: { "@type": "Person", name: "Rafaela Aucar", honorificPrefix: "Dra.", jobTitle: lado("Cirurgiã-dentista||Dentist", i), ...(DADOS.cro && { identifier: DADOS.cro }) },
+      employee: { "@type": "Person", name: "Rafaela Sant'Ana Aucar", alternateName: "Rafaela Aucar", honorificPrefix: "Dra.", jobTitle: lado("Cirurgiã-dentista||Dentist", i), ...(DADOS.cro && { identifier: DADOS.cro }) },
       makesOffer: servicos.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s[i] } })) },
     { "@type": "WebSite", "@id": DADOS.url + "/#site", url: DADOS.url + "/", name: "Aucar Odontologia", inLanguage: ["pt-BR", "en"], publisher: { "@id": DADOS.url + "/#clinica" } },
     { "@type": "FAQPage", inLanguage: lado("pt-BR||en", i), mainEntity: FAQ.map(([p, r]) => ({ "@type": "Question", name: lado(p, i), acceptedAnswer: { "@type": "Answer", text: lado(r, i) } })) },
