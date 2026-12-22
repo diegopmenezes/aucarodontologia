@@ -66,7 +66,7 @@ if (topo && barra) {
 
 // ---- Vídeos: carregam perto da tela, tocam só enquanto aparecem
 const economia = navigator.connection && navigator.connection.saveData, videos = $$("video"), pausa = $("[data-pausa]");
-let parado = calmo.matches || Boolean(economia);
+let parado = calmo.matches || Boolean(economia), recusado = false; // recusado: o celular barrou os vídeos (economia de bateria)
 const visiveis = new Set();
 function fonte(v) {
   if (v.dataset.ok) return; v.dataset.ok = 1;
@@ -74,13 +74,18 @@ function fonte(v) {
   v.src = `/video/${nome}.mp4`;
   v.load();
 }
-function toca(v) { if (v.dataset.foto) return; if (parado || !visiveis.has(v)) return v.pause(); fonte(v); v.play().then(() => v.classList.add("vivo")).catch(() => {}); }
+function toca(v) { if (v.dataset.foto) return; if (parado || !visiveis.has(v)) return v.pause(); fonte(v); v.play().then(() => v.classList.add("vivo")).catch((e) => { if (e.name === "NotAllowedError" && !recusado) { recusado = true; mostra(); } }); }
+function mostra() { const q = parado || recusado; document.documentElement.classList.toggle("parado", parado); if (pausa) { pausa.hidden = false; pausa.classList.toggle("chama", q); pausa.textContent = q ? pausa.dataset.tocar : pausa.dataset.pausar; } }
+// Dentro de um toque o celular libera cada vídeo; os que estão fora da tela tocam e pausam na hora
+function libera() { recusado = false; mostra(); videos.forEach((v) => { if (visiveis.has(v)) return toca(v); fonte(v); v.play().then(() => { if (!visiveis.has(v)) v.pause(); else v.classList.add("vivo"); }).catch(() => {}); }); }
 if (videos.length) {
   const olho = new IntersectionObserver((L) => L.forEach((e) => { e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target); toca(e.target); }), { rootMargin: "15% 0px" });
   const comeca = () => videos.forEach((v) => olho.observe(v));
   document.readyState === "complete" ? comeca() : addEventListener("load", comeca);
-  const mostra = () => { document.documentElement.classList.toggle("parado", parado); if (pausa) { pausa.hidden = false; pausa.textContent = parado ? pausa.dataset.tocar : pausa.dataset.pausar; } };
-  if (pausa) pausa.addEventListener("click", () => { parado = !parado; mostra(); videos.forEach(toca); });
+  if (pausa) pausa.addEventListener("click", () => {
+    if (parado || recusado) { parado = false; document.documentElement.classList.add("mexe"); libera(); } else { parado = true; mostra(); videos.forEach(toca); }
+  });
+  addEventListener("click", (e) => { if (recusado && !parado && !e.target.closest("[data-pausa]")) libera(); });
   mostra();
   // O 3D encaixa e vira foto real; atrás da foto o filme volta ao começo e recomeça
   $$(".filme").forEach((caixa) => {
@@ -99,7 +104,7 @@ matchMedia("(max-width: 800px)").addEventListener("change", () => { const v = $(
 
 // ---- Respiração guiada
 const sopro = $(".respira b");
-if (sopro && !calmo.matches) { const c = $(".respira i"); let ant = ""; c.addEventListener("animationiteration", () => { ant = ""; }); setInterval(() => { const a = c.getAnimations()[0]; if (!a || parado) return; const f = (a.currentTime % 8000) < 4000 ? "inspira" : "expira"; if (f !== ant) { ant = f; sopro.textContent = sopro.dataset[f]; } }, 250); }
+if (sopro) { const c = $(".respira i"); let ant = ""; c.addEventListener("animationiteration", () => { ant = ""; }); setInterval(() => { const a = c.getAnimations()[0]; if (!a || parado) return; const f = (a.currentTime % 8000) < 4000 ? "inspira" : "expira"; if (f !== ant) { ant = f; sopro.textContent = sopro.dataset[f]; } }, 250); }
 
 // ---- Comparador dos casos
 $$(".compara").forEach((c) => $("input", c).addEventListener("input", (e) => c.style.setProperty("--x", e.target.value + "%")));

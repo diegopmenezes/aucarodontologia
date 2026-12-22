@@ -121,6 +121,17 @@ export default {
   "pacientes atendidos": "pacientes atendidos",
   " mil": " mil",
   "áreas de atendimento": "áreas de atención",
+  // Avaliações
+  "O que estão dizendo sobre a Dra. Rafaela": "Lo que dicen sobre la Dra. Rafaela",
+  "5,0": "5,0",
+  "17 avaliações no Google, em dezembro de 2026": "17 reseñas en Google, en diciembre de 2026",
+  "Cuidado e atenção": "Cuidado y atención",
+  "É o tema que mais se repete: um atendimento cuidadoso, atencioso e humano.": "Es el tema que más se repite: una atención cuidadosa, atenta y humana.",
+  "Calma para quem tem medo": "Calma para quien tiene miedo",
+  "Há relato de que os fones de ouvido, a TV e a vista do consultório ajudam a relaxar durante a consulta.": "Hay un relato de que los auriculares, la TV y la vista del consultorio ayudan a relajarse durante la consulta.",
+  "Experiência": "Experiencia",
+  "As avaliações também citam os anos de profissão e a dedicação da dentista a cada paciente.": "Las reseñas también mencionan los años de profesión y la dedicación de la dentista a cada paciente.",
+  "Ler todas as avaliações no Google": "Leer todas las reseñas en Google",
   // Dúvidas
   "Dúvidas comuns": "Preguntas frecuentes",
   "Como sei se posso colocar implante dentário?": "¿Cómo sé si puedo ponerme un implante dental?",
