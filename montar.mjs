@@ -1,7 +1,9 @@
-// Monta index.html (português) e en/index.html (inglês) a partir de src/pagina.html.
+// Monta index.html (português), en/index.html (inglês) e es/index.html (espanhol) a partir de src/pagina.html e src/es.mjs.
 // Mudou texto ou dado? Edite aqui ou em src/pagina.html e rode: node montar.mjs
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import path from "node:path";
+import ES from "./src/es.mjs";
 
 const DADOS = {
   url: "https://aucarodontologia.com.br",
@@ -34,11 +36,23 @@ const FAQ = [
    "No Fórum de Ipanema, Rua Visconde de Pirajá, 351, sala 1019, perto da Praça Nossa Senhora da Paz. O atendimento é de segunda a sexta, das 9h às 18h.||At Fórum de Ipanema, Rua Visconde de Pirajá, 351, suite 1019, near Praça Nossa Senhora da Paz. Open Monday to Friday, 9 am to 6 pm."],
 ];
 
-const lado = (s, i) => s.includes("||") ? s.split("||")[i] : s;
+const LINGUAS = [
+  { lang: "pt-BR", base: "/", locale: "pt_BR", sigla: "PT", nome: "Português", saida: "index.html" },
+  { lang: "en", base: "/en/", locale: "en_US", sigla: "EN", nome: "English", saida: "en/index.html" },
+  { lang: "es", base: "/es/", locale: "es_LA", sigla: "ES", nome: "Español", saida: "es/index.html" },
+];
+const usados = new Set();
+const lado = (s, i) => {
+  const [pt, en] = s.split("||");
+  if (i < 2) return i && en !== undefined ? en : pt;
+  if (!(pt in ES)) throw new Error("falta traduzir para o espanhol em src/es.mjs: " + pt);
+  usados.add(pt); return ES[pt];
+};
+const idiomas = (i) => LINGUAS.filter((_, k) => k !== i).map((l) => `<a href="${l.base}" hreflang="${l.lang}" lang="${l.lang}" aria-label="${l.sigla}, ${l.nome}">${l.sigla}</a>`).join("");
 const cro = DADOS.cro ? `, ${DADOS.cro}` : "";
 
 function schema(i) {
-  const servicos = [["Implante dentário", "Dental implant"], ["Lentes de contato dental e facetas", "Veneers"], ["Clareamento dental", "Teeth whitening"], ["Invisalign e ortodontia", "Invisalign and orthodontics"], ["Sedação com óxido nitroso", "Nitrous oxide sedation"], ["Odontologia para idosos", "Senior dentistry"], ["Odontopediatria", "Pediatric dentistry"]];
+  const servicos = ["Implante dentário||Dental implant", "Lentes de contato dental e facetas||Veneers", "Clareamento dental||Teeth whitening", "Invisalign e ortodontia||Invisalign and orthodontics", "Sedação com óxido nitroso||Nitrous oxide sedation", "Odontologia para idosos||Senior dentistry", "Odontopediatria||Pediatric dentistry"];
   return JSON.stringify({ "@context": "https://schema.org", "@graph": [
     { "@type": "Dentist", "@id": DADOS.url + "/#clinica", name: "Aucar Odontologia & Saúde", url: DADOS.url + "/", image: DADOS.url + "/img/compartilhar.jpg", logo: DADOS.url + "/img/icone.png", telephone: "+" + DADOS.whatsapp,
       address: { "@type": "PostalAddress", streetAddress: "Rua Visconde de Pirajá, 351, sala 1019", addressLocality: "Rio de Janeiro", addressRegion: "RJ", postalCode: "22410-003", addressCountry: "BR" },
@@ -46,9 +60,9 @@ function schema(i) {
       openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" }],
       areaServed: ["Ipanema", "Leblon", "Copacabana", "Gávea", "Jardim Botânico", "Lagoa"], sameAs: ["https://www.instagram.com/drarafaelaaucar"],
       employee: { "@type": "Person", name: "Rafaela Sant'Ana Aucar", alternateName: "Rafaela Aucar", honorificPrefix: "Dra.", jobTitle: lado("Cirurgiã-dentista||Dentist", i), ...(DADOS.cro && { identifier: DADOS.cro }) },
-      makesOffer: servicos.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s[i] } })) },
-    { "@type": "WebSite", "@id": DADOS.url + "/#site", url: DADOS.url + "/", name: "Aucar Odontologia", inLanguage: ["pt-BR", "en"], publisher: { "@id": DADOS.url + "/#clinica" } },
-    { "@type": "FAQPage", inLanguage: lado("pt-BR||en", i), mainEntity: FAQ.map(([p, r]) => ({ "@type": "Question", name: lado(p, i), acceptedAnswer: { "@type": "Answer", text: lado(r, i) } })) },
+      makesOffer: servicos.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: lado(s, i) } })) },
+    { "@type": "WebSite", "@id": DADOS.url + "/#site", url: DADOS.url + "/", name: "Aucar Odontologia", inLanguage: LINGUAS.map((l) => l.lang), publisher: { "@id": DADOS.url + "/#clinica" } },
+    { "@type": "FAQPage", inLanguage: LINGUAS[i].lang, mainEntity: FAQ.map(([p, r]) => ({ "@type": "Question", name: lado(p, i), acceptedAnswer: { "@type": "Answer", text: lado(r, i) } })) },
   ] }).replace(/</g, "\\u003c");
 }
 
@@ -58,17 +72,20 @@ const caso = ([id, nome, w, h], i) => { const n = lado(nome, i), a = lado("diagn
 const fonte = fs.readFileSync("src/pagina.html", "utf8");
 // versão no endereço: quem já visitou não fica com estilo antigo e página nova
 const versao = createHash("sha256").update(fs.readFileSync("estilo.css")).update(fs.readFileSync("site.js")).digest("hex").slice(0, 8);
-for (const [i, saida] of [[0, "index.html"], [1, "en/index.html"]]) {
-  const html = fonte.replace(/\{\{([\s\S]*?)\|\|([\s\S]*?)\}\}/g, (_, pt, en) => (i ? en : pt))
+for (const [i, { lang, base, locale, saida }] of LINGUAS.entries()) {
+  const html = fonte.replace(/\{\{([\s\S]*?)\}\}/g, (_, s) => lado(s, i))
     .replace(/\[\[WA:(.*?)\]\]/g, (_, m) => `https://wa.me/${DADOS.whatsapp}?text=${encodeURIComponent(m)}`)
-    .replaceAll("[[URL]]", DADOS.url).replaceAll("[[V]]", versao).replaceAll("[[CRO]]", cro).replaceAll("[[CRO_CLINICA]]", DADOS.croClinica ? `, ${DADOS.croClinica}` : "")
+    .replaceAll("[[URL]]", DADOS.url).replaceAll("[[LANG]]", lang).replaceAll("[[BASE]]", base).replaceAll("[[LOCALE]]", locale).replace("[[IDIOMAS]]", idiomas(i)).replaceAll("[[V]]", versao).replaceAll("[[CRO]]", cro).replaceAll("[[CRO_CLINICA]]", DADOS.croClinica ? `, ${DADOS.croClinica}` : "")
     .replace("[[SCHEMA]]", () => schema(i)).replace("[[CASOS]]", () => CASOS.map((c) => caso(c, i)).join("\n"))
     .replace("[[FAQ]]", () => FAQ.map(([p, r]) => `    <details name="duvida"><summary>${lado(p, i)}</summary><p>${lado(r, i)}</p></details>`).join("\n"))
     .replace(/& (?=Saúde)/g, (m, pos, tudo) => (tudo.lastIndexOf("<script", pos) > tudo.lastIndexOf("</script>", pos) ? m : "&amp; "));
   if (/\[\[|\{\{/.test(html)) throw new Error("sobrou marcador em " + saida);
+  fs.mkdirSync(path.dirname(saida), { recursive: true });
   fs.writeFileSync(saida, html);
 }
 const priv = "privacidade/index.html";
 fs.writeFileSync(priv, fs.readFileSync(priv, "utf8").replace(/estilo\.css(\?v=\w+)?"/, `estilo.css?v=${versao}"`));
-console.log("montado: index.html e en/index.html");
+console.log("montado: " + LINGUAS.map((l) => l.saida).join(", "));
+const sobra = Object.keys(ES).filter((k) => !usados.has(k));
+if (sobra.length) console.log("traduções sem uso em src/es.mjs: " + sobra.join(" | "));
 if (!DADOS.cro) console.log("PENDENTE: preencher o CRO em DADOS.cro antes de publicar");
