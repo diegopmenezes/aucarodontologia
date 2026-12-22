@@ -68,5 +68,7 @@ for (const [i, saida] of [[0, "index.html"], [1, "en/index.html"]]) {
   if (/\[\[|\{\{/.test(html)) throw new Error("sobrou marcador em " + saida);
   fs.writeFileSync(saida, html);
 }
+const priv = "privacidade/index.html";
+fs.writeFileSync(priv, fs.readFileSync(priv, "utf8").replace(/estilo\.css(\?v=\w+)?"/, `estilo.css?v=${versao}"`));
 console.log("montado: index.html e en/index.html");
 if (!DADOS.cro) console.log("PENDENTE: preencher o CRO em DADOS.cro antes de publicar");
