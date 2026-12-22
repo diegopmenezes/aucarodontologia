@@ -1,0 +1,111 @@
+// ---- Medição: preencha os códigos da clínica. Vazio = não carrega nada.
+// No GA4, desligue "cliques de saída" na medição otimizada: o link do WhatsApp leva o nome do tratamento.
+// Nas campanhas, use nomes neutros (campanha-01), sem o tratamento: a Meta e o Google leem o endereço da página.
+const MEDICAO = {
+  meta: "",        // Pixel da Meta, só números
+  ga4: "",         // Google Analytics, G-XXXXXXX
+  ads: "",         // Google Ads, AW-XXXXXXXXX
+  adsContato: "",  // Rótulo da conversão de contato no Google Ads
+};
+
+const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
+const guarda = (onde, k, v) => { try { const o = window[onde]; if (v === undefined) return o.getItem(k); o.setItem(k, v); } catch { return null; } };
+const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+
+// ---- Consentimento e pixels (LGPD): só carregam depois do "aceitar"
+const temMedicao = Boolean(MEDICAO.meta || MEDICAO.ga4 || MEDICAO.ads), aviso = $(".cookies");
+let ligado = false;
+function carrega(src) { const s = document.createElement("script"); s.async = true; s.src = src; document.head.append(s); }
+function liga() {
+  if (ligado) return; ligado = true;
+  if (MEDICAO.ga4 || MEDICAO.ads) {
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag("consent", "default", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "denied", analytics_storage: "granted" });
+    gtag("js", new Date()); for (const id of [MEDICAO.ga4, MEDICAO.ads]) if (id) gtag("config", id);
+    carrega("https://www.googletagmanager.com/gtag/js?id=" + (MEDICAO.ga4 || MEDICAO.ads));
+  }
+  if (MEDICAO.meta) {
+    const f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+    window._fbq = f; f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
+    fbq("set", "autoConfig", false, MEDICAO.meta); fbq("init", MEDICAO.meta); fbq("track", "PageView");
+    carrega("https://connect.facebook.net/en_US/fbevents.js");
+  }
+}
+// O tratamento procurado é dado de saúde: nunca vai para a Meta nem para o Google, só o tipo de contato.
+function mede(evento, dados) {
+  if (!ligado) return;
+  if (window.gtag) { gtag("event", evento, dados || {}); if (evento === "contato" && MEDICAO.ads && MEDICAO.adsContato) gtag("event", "conversion", { send_to: MEDICAO.ads + "/" + MEDICAO.adsContato }); }
+  if (window.fbq) evento === "contato" ? fbq("track", "Contact") : fbq("trackCustom", "ViuContato");
+}
+if (temMedicao) {
+  const escolha = guarda("localStorage", "aucar-cookies"), rever = $("[data-cookies]");
+  if (escolha === "sim") liga(); else if (escolha !== "nao" && aviso) aviso.hidden = false;
+  if (rever) { rever.hidden = false; rever.addEventListener("click", () => { aviso.hidden = false; $("button", aviso).focus(); }); }
+  $$("[data-escolha]").forEach((b) => b.addEventListener("click", () => { const v = b.dataset.escolha; guarda("localStorage", "aucar-cookies", v); aviso.hidden = true; if (v === "sim") liga(); else if (ligado) location.reload(); }));
+}
+
+// ---- Origem do anúncio: vai junto na mensagem do WhatsApp
+{
+  const q = new URLSearchParams(location.search), limpo = (s) => (s || "").replace(/[^\w.-]/g, "").slice(0, 40);
+  const nova = [limpo(q.get("utm_source")), limpo(q.get("utm_campaign"))].filter(Boolean).join("/");
+  if (nova) guarda("sessionStorage", "aucar-origem", nova);
+  const origem = nova || guarda("sessionStorage", "aucar-origem");
+  if (origem) $$('[data-contato="whatsapp"]').forEach((a) => { const u = new URL(a.href); u.searchParams.set("text", u.searchParams.get("text") + ` (ref: ${origem})`); a.href = u.href.replace(/\+/g, "%20"); });
+}
+document.addEventListener("click", (e) => { const a = e.target.closest("[data-contato]"); if (a) mede("contato", { meio: a.dataset.contato }); });
+
+// ---- Barra e botão fixo
+const barra = $(".barra"), zap = $(".zap"), topo = $(".topo");
+if (topo && barra) {
+  new IntersectionObserver(([e]) => barra.classList.toggle("rolou", e.intersectionRatio < .94), { threshold: [0, .94, 1] }).observe(topo);
+  let noTopo = true, noContato = false; const poe = () => zap.classList.toggle("vem", !noTopo && !noContato);
+  new IntersectionObserver(([e]) => { noTopo = e.isIntersecting; poe(); }, { rootMargin: "-35% 0px 0px" }).observe(topo);
+  let viu = false;
+  new IntersectionObserver(([e]) => { noContato = e.isIntersecting; poe(); if (noContato && !viu && ligado) { viu = true; mede("viu_contato"); } }, { threshold: .35 }).observe($("#contato"));
+}
+
+// ---- Vídeos: carregam perto da tela, tocam só enquanto aparecem
+const economia = navigator.connection && navigator.connection.saveData, videos = $$("video"), pausa = $("[data-pausa]");
+let parado = calmo.matches || Boolean(economia);
+const visiveis = new Set();
+function fonte(v) {
+  if (v.dataset.ok) return; v.dataset.ok = 1;
+  const nome = v.dataset.filme || (matchMedia("(max-width: 800px)").matches ? "topo-m" : "topo");
+  v.src = `/video/${nome}.mp4`;
+  v.load();
+}
+function toca(v) { if (v.dataset.foto) return; if (parado || !visiveis.has(v)) return v.pause(); fonte(v); v.play().then(() => v.classList.add("vivo")).catch(() => {}); }
+if (videos.length) {
+  const olho = new IntersectionObserver((L) => L.forEach((e) => { e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target); toca(e.target); }), { rootMargin: "15% 0px" });
+  const comeca = () => videos.forEach((v) => olho.observe(v));
+  document.readyState === "complete" ? comeca() : addEventListener("load", comeca);
+  const mostra = () => { document.documentElement.classList.toggle("parado", parado); if (pausa) { pausa.hidden = false; pausa.textContent = parado ? pausa.dataset.tocar : pausa.dataset.pausar; } };
+  if (pausa) pausa.addEventListener("click", () => { parado = !parado; mostra(); videos.forEach(toca); });
+  mostra();
+  // O 3D encaixa e vira foto real; atrás da foto o filme volta ao começo e recomeça
+  $$(".filme").forEach((caixa) => {
+    const v = $("video", caixa);
+    v.addEventListener("timeupdate", () => {
+      if (v.currentTime < 3.5 || v.dataset.foto) return;
+      v.dataset.foto = 1; v.pause(); caixa.classList.add("virou");
+      setTimeout(() => { v.currentTime = 0; }, 2000);
+      setTimeout(() => { caixa.classList.remove("virou"); setTimeout(() => { delete v.dataset.foto; toca(v); }, 1100); }, 5200);
+    });
+  });
+}
+
+// ---- Respiração guiada
+const sopro = $(".respira b");
+if (sopro && !calmo.matches) { const c = $(".respira i"); let ant = ""; c.addEventListener("animationiteration", () => { ant = ""; }); setInterval(() => { const a = c.getAnimations()[0]; if (!a || parado) return; const f = (a.currentTime % 8000) < 4000 ? "inspira" : "expira"; if (f !== ant) { ant = f; sopro.textContent = sopro.dataset[f]; } }, 250); }
+
+// ---- Comparador dos casos
+$$(".compara").forEach((c) => $("input", c).addEventListener("input", (e) => c.style.setProperty("--x", e.target.value + "%")));
+
+// ---- Entradas ao rolar e números
+if (!calmo.matches && "IntersectionObserver" in window) {
+  const alvos = $$(".motivos h2, .motivos li, .palco .texto, .calma .texto, .familia article > *, .cabeca, .grade figure, .dra > *, .duvidas > *, .contato > *");
+  const olho = new IntersectionObserver((L) => L.filter((e) => e.isIntersecting).forEach((e, i) => { e.target.style.transitionDelay = i * 70 + "ms"; e.target.classList.add("visto"); olho.unobserve(e.target); }), { rootMargin: "0px 0px -8% 0px" });
+  alvos.forEach((a) => { if (a.getBoundingClientRect().top > innerHeight) { a.classList.add("surge"); olho.observe(a); } });
+  const nums = new IntersectionObserver((L) => L.filter((e) => e.isIntersecting).forEach((e) => { nums.unobserve(e.target); const fim = +e.target.dataset.conta, t0 = performance.now(); (function anda(t) { const k = Math.min(1, Math.max(0, (t - t0) / 1400)); e.target.textContent = Math.round(fim * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(anda); })(t0); }), { threshold: 1 });
+  $$("[data-conta]").forEach((n) => nums.observe(n));
+}
