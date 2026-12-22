@@ -19,6 +19,8 @@ const CASOS = [
 const FAQ = [
   ["Como sei se posso colocar implante dentário?||Am I a candidate for a dental implant?",
    "Na avaliação, a dentista examina a boca, pede exames de imagem e verifica a quantidade de osso e a sua saúde geral. Com isso, define se o implante é indicado e quais são as etapas.||At the assessment, the dentist examines your mouth, requests imaging and checks bone volume and your general health. That shows whether an implant is right for you and which steps it involves."],
+  ["Dá para ver como vai ficar antes do tratamento?||Can I see how it may look before treatment?",
+   "Sim. Com o planejamento em 3D, a dentista prepara um mockup, que é uma prévia do formato e do tamanho dos dentes. Você avalia e pede ajustes antes de começar. É uma simulação, não uma promessa de resultado.||Yes. With 3D planning, the dentist prepares a mockup, a preview of the shape and size of the teeth. You review it and ask for changes before starting. It is a simulation, not a promise of results."],
   ["Qual a diferença entre lente de contato dental e faceta?||What is the difference between a contact lens veneer and a standard veneer?",
    "As duas são lâminas de porcelana coladas na frente do dente. A lente é mais fina e costuma exigir menos desgaste. A faceta é um pouco mais espessa e cobre melhor dentes escurecidos.||Both are porcelain shells bonded to the front of the tooth. The contact lens type is thinner and usually needs less tooth reduction. A standard veneer is slightly thicker and covers darker teeth better."],
   ["Como funciona a sedação com óxido nitroso?||How does nitrous oxide sedation work?",

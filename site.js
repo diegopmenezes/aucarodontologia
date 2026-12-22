@@ -103,7 +103,7 @@ $$(".compara").forEach((c) => $("input", c).addEventListener("input", (e) => c.s
 
 // ---- Entradas ao rolar e números
 if (!calmo.matches && "IntersectionObserver" in window) {
-  const alvos = $$(".motivos h2, .motivos li, .palco .texto, .calma .texto, .familia article > *, .cabeca, .grade figure, .dra > *, .duvidas > *, .contato > *");
+  const alvos = $$(".motivos h2, .motivos li, .palco .texto, .plano > *, .calma .texto, .familia article > *, .cabeca, .grade figure, .dra .texto, .dra .retrato, .duvidas > *, .contato > *");
   const olho = new IntersectionObserver((L) => L.filter((e) => e.isIntersecting).forEach((e, i) => { e.target.style.transitionDelay = i * 70 + "ms"; e.target.classList.add("visto"); olho.unobserve(e.target); }), { rootMargin: "0px 0px -8% 0px" });
   alvos.forEach((a) => { if (a.getBoundingClientRect().top > innerHeight) { a.classList.add("surge"); olho.observe(a); } });
   const nums = new IntersectionObserver((L) => L.filter((e) => e.isIntersecting).forEach((e) => { nums.unobserve(e.target); const fim = +e.target.dataset.conta, t0 = performance.now(); (function anda(t) { const k = Math.min(1, Math.max(0, (t - t0) / 1400)); e.target.textContent = Math.round(fim * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(anda); })(t0); }), { threshold: 1 });
