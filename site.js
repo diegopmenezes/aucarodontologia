@@ -94,6 +94,9 @@ if (videos.length) {
   });
 }
 
+// Tela que muda de tamanho ou gira: troca o vídeo do topo pelo do formato certo
+matchMedia("(max-width: 800px)").addEventListener("change", () => { const v = $("[data-topo]"); if (!v || !v.dataset.ok) return; delete v.dataset.ok; v.classList.remove("vivo"); toca(v); });
+
 // ---- Respiração guiada
 const sopro = $(".respira b");
 if (sopro && !calmo.matches) { const c = $(".respira i"); let ant = ""; c.addEventListener("animationiteration", () => { ant = ""; }); setInterval(() => { const a = c.getAnimations()[0]; if (!a || parado) return; const f = (a.currentTime % 8000) < 4000 ? "inspira" : "expira"; if (f !== ant) { ant = f; sopro.textContent = sopro.dataset[f]; } }, 250); }

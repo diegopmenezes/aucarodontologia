@@ -1,5 +1,6 @@
 // Monta index.html (português) e en/index.html (inglês) a partir de src/pagina.html.
 // Mudou texto ou dado? Edite aqui ou em src/pagina.html e rode: node montar.mjs
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 
 const DADOS = {
@@ -55,10 +56,12 @@ const caso = ([id, nome, w, h], i) => { const n = lado(nome, i), a = lado("diagn
   return `    <figure class="${w > h ? "largo" : "alto"}"><div class="compara" style="--x:50%"><img src="/img/${id}-conclusao.webp" width="${w}" height="${h}" loading="lazy" alt="${n}: ${b}"><img class="cima" src="/img/${id}-inicio.webp" width="${w}" height="${h}" loading="lazy" alt="${n}: ${a}"><input type="range" min="0" max="100" value="50" aria-label="${lado("Comparar o caso de||Compare the case:", i)} ${n.toLowerCase()}"><span aria-hidden="true">${a}</span><span aria-hidden="true">${b}</span></div><figcaption>${n}</figcaption></figure>`; };
 
 const fonte = fs.readFileSync("src/pagina.html", "utf8");
+// versão no endereço: quem já visitou não fica com estilo antigo e página nova
+const versao = createHash("sha256").update(fs.readFileSync("estilo.css")).update(fs.readFileSync("site.js")).digest("hex").slice(0, 8);
 for (const [i, saida] of [[0, "index.html"], [1, "en/index.html"]]) {
   const html = fonte.replace(/\{\{([\s\S]*?)\|\|([\s\S]*?)\}\}/g, (_, pt, en) => (i ? en : pt))
     .replace(/\[\[WA:(.*?)\]\]/g, (_, m) => `https://wa.me/${DADOS.whatsapp}?text=${encodeURIComponent(m)}`)
-    .replaceAll("[[URL]]", DADOS.url).replaceAll("[[CRO]]", cro).replaceAll("[[CRO_CLINICA]]", DADOS.croClinica ? `, ${DADOS.croClinica}` : "")
+    .replaceAll("[[URL]]", DADOS.url).replaceAll("[[V]]", versao).replaceAll("[[CRO]]", cro).replaceAll("[[CRO_CLINICA]]", DADOS.croClinica ? `, ${DADOS.croClinica}` : "")
     .replace("[[SCHEMA]]", () => schema(i)).replace("[[CASOS]]", () => CASOS.map((c) => caso(c, i)).join("\n"))
     .replace("[[FAQ]]", () => FAQ.map(([p, r]) => `    <details name="duvida"><summary>${lado(p, i)}</summary><p>${lado(r, i)}</p></details>`).join("\n"))
     .replace(/& (?=Saúde)/g, (m, pos, tudo) => (tudo.lastIndexOf("<script", pos) > tudo.lastIndexOf("</script>", pos) ? m : "&amp; "));

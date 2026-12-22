@@ -133,17 +133,17 @@ a{color:inherit}
 figcaption{padding-top:.6rem;font-weight:500}
 .nota{margin-top:2rem;max-width:46rem;color:var(--tinta-2);font-size:1rem}
 
-.dra{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:end;padding:clamp(3rem,6vw,6rem) var(--margem) 0}
-.dra .sala{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.dra::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(243 230 222/.98) 30%,rgb(234 216 207/.86) 55%,rgb(206 170 156/.5))}
+.dra{position:relative;isolation:isolate;background:#F3E6DE;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:end;padding:clamp(3rem,6vw,6rem) var(--margem) 0}
+.dra .sala{position:absolute;inset:0 0 0 auto;z-index:-2;width:72%;height:100%;object-fit:cover;object-position:56% 50%}
+.dra::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#F3E6DE 30%,rgb(243 230 222/.95) 45%,rgb(243 230 222/.1) 61%,rgb(107 31 46/.12))}
 .dra .retrato{order:2;justify-self:center;width:min(100%,36rem);filter:drop-shadow(0 0 34px rgb(74 19 31/.28))}
 .dra .texto{align-self:center;padding-bottom:clamp(3rem,6vw,6rem)}
-.dra .texto{max-width:40rem}
+.dra .texto{max-width:min(34rem,100%)}
 .cargo{color:var(--vinho);font-weight:600}
-.dra dl{display:flex;flex-wrap:wrap;gap:1.6rem clamp(1.6rem,4vw,3.6rem);margin:1rem 0 0}
-.dra dl div{display:flex;flex-direction:column-reverse}
-.dra dt{font-size:1rem}
-.dra dd{margin:0;color:var(--vinho);font:500 clamp(2.2rem,3.8vw,3.3rem)/1.1 Lora,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.dra dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(1rem,2.2vw,2.2rem);margin:1rem 0 0}
+.dra dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.dra dt{font-size:1rem;line-height:1.35}
+.dra dd{margin:0;color:var(--vinho);white-space:nowrap;font:500 clamp(1.7rem,3vw,2.8rem)/1.15 Lora,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
 
 .duvidas{display:grid;grid-template-columns:1fr 1.7fr;gap:2.5rem clamp(2rem,6vw,6rem);padding:var(--respiro) var(--margem);background:var(--nude-claro)}
 .duvidas details{border-bottom:1px solid var(--nude)}
@@ -197,9 +197,9 @@ footer button{background:none;border:0;padding:0 0 0 .8rem;font:inherit;color:in
   .grade .alto{grid-row:auto}
   .alto .compara{aspect-ratio:1/2}
   .dra{padding-top:4rem}
-  .dra .sala{object-position:88% 50%}
+  .dra .sala{inset:auto 0 0;width:100%;height:29rem;object-position:57% 50%}
   .dra .texto{padding-bottom:0}
-  .dra::before{background:linear-gradient(rgb(243 230 222/.98) 45%,rgb(206 170 156/.5))}
+  .dra::before{background:linear-gradient(0deg,rgb(107 31 46/.1),rgb(243 230 222/.1) 20rem,#F3E6DE 28.8rem)}
   footer{padding-bottom:6.5rem}
   footer p:last-child{margin-left:0;text-align:left}
   .zap{left:1rem;right:1rem;bottom:1rem;justify-content:center}
