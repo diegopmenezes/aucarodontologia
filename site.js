@@ -66,24 +66,53 @@ if (topo && barra) {
 
 // ---- Vídeos: carregam perto da tela, tocam só enquanto aparecem
 const economia = navigator.connection && navigator.connection.saveData, videos = $$("video"), pausa = $("[data-pausa]");
-let parado = calmo.matches || Boolean(economia), recusado = false; // recusado: o celular barrou os vídeos (economia de bateria)
+let parado = Boolean(economia), recusado = false, imagens = false;
+// imagens: o celular barrou os vídeos (economia de bateria) e as mesmas animações entram como imagens animadas, que ele não barra.
+// recusado: nem as imagens vieram; sobra o botão "Tocar animações".
 const visiveis = new Set();
+const nomeDe = (v) => v.dataset.filme || (matchMedia("(max-width: 800px)").matches ? "topo-m" : "topo");
 function fonte(v) {
   if (v.dataset.ok) return; v.dataset.ok = 1;
-  const nome = v.dataset.filme || (matchMedia("(max-width: 800px)").matches ? "topo-m" : "topo");
-  v.src = `/video/${nome}.mp4`;
+  v.src = `/video/${nomeDe(v)}.mp4`;
   v.load();
 }
-function toca(v) { if (v.dataset.foto) return; if (parado || !visiveis.has(v)) return v.pause(); fonte(v); v.play().then(() => v.classList.add("vivo")).catch((e) => { if (e.name === "NotAllowedError" && !recusado) { recusado = true; mostra(); } }); }
+function toca(v) {
+  if (imagens) { if (visiveis.has(v) || copias.has(v)) copia(v); return; }
+  if (v.dataset.foto) return; if (parado || !visiveis.has(v)) return v.pause(); fonte(v);
+  v.play().then(() => v.classList.add("vivo")).catch((e) => { if (e.name === "NotAllowedError" && !recusado && !imagens) { imagens = true; videos.forEach(toca); } });
+}
+// Cópia de um vídeo como imagem animada. Cada volta usa um endereço novo do mesmo arquivo, para a animação recomeçar do início.
+const copias = new Map();
+function copia(v) {
+  let c = copias.get(v);
+  if (!c) {
+    c = { img: Object.assign(new Image(), { alt: "", className: "copia", hidden: true }) };
+    copias.set(v, c); v.after(c.img);
+    c.pronto = fetch(`/video/${nomeDe(v)}.webp`).then((r) => (r.ok ? r.blob() : Promise.reject(new Error("sem imagem animada")))).then((b) => { c.blob = b; });
+  }
+  c.pronto.then(() => roda(v, c), () => { if (!imagens) return; semCopias(); recusado = true; mostra(); });
+}
+function roda(v, c) {
+  const ativo = imagens && !parado && visiveis.has(v);
+  if (ativo === c.ativo || copias.get(v) !== c) return;
+  c.ativo = ativo; c.img.hidden = !ativo; clearTimeout(c.t);
+  const caixa = v.closest(".filme"); if (caixa) caixa.classList.remove("virou");
+  if (!ativo) return;
+  (function volta() {
+    URL.revokeObjectURL(c.img.src); c.img.src = URL.createObjectURL(c.blob);
+    if (caixa) c.t = setTimeout(() => { caixa.classList.add("virou"); c.t = setTimeout(() => { caixa.classList.remove("virou"); c.t = setTimeout(volta, 1100); }, 5200); }, 3600);
+  })();
+}
+function semCopias() { imagens = false; copias.forEach((c, v) => { clearTimeout(c.t); URL.revokeObjectURL(c.img.src); c.img.remove(); const caixa = v.closest(".filme"); if (caixa) caixa.classList.remove("virou"); }); copias.clear(); }
 function mostra() { const q = parado || recusado; document.documentElement.classList.toggle("parado", parado); if (pausa) { pausa.hidden = false; pausa.classList.toggle("chama", q); pausa.textContent = q ? pausa.dataset.tocar : pausa.dataset.pausar; } }
 // Dentro de um toque o celular libera cada vídeo; os que estão fora da tela tocam e pausam na hora
-function libera() { recusado = false; mostra(); videos.forEach((v) => { if (visiveis.has(v)) return toca(v); fonte(v); v.play().then(() => { if (!visiveis.has(v)) v.pause(); else v.classList.add("vivo"); }).catch(() => {}); }); }
+function libera() { semCopias(); recusado = false; mostra(); videos.forEach((v) => { if (visiveis.has(v)) return toca(v); fonte(v); v.play().then(() => { if (!visiveis.has(v)) v.pause(); else v.classList.add("vivo"); }).catch(() => {}); }); }
 if (videos.length) {
   const olho = new IntersectionObserver((L) => L.forEach((e) => { e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target); toca(e.target); }), { rootMargin: "15% 0px" });
   const comeca = () => videos.forEach((v) => olho.observe(v));
   document.readyState === "complete" ? comeca() : addEventListener("load", comeca);
   if (pausa) pausa.addEventListener("click", () => {
-    if (parado || recusado) { parado = false; document.documentElement.classList.add("mexe"); libera(); } else { parado = true; mostra(); videos.forEach(toca); }
+    if (parado || recusado) { parado = false; libera(); } else { parado = true; mostra(); videos.forEach(toca); }
   });
   addEventListener("click", (e) => { if (recusado && !parado && !e.target.closest("[data-pausa]")) libera(); });
   mostra();
@@ -100,7 +129,7 @@ if (videos.length) {
 }
 
 // Tela que muda de tamanho ou gira: troca o vídeo do topo pelo do formato certo
-matchMedia("(max-width: 800px)").addEventListener("change", () => { const v = $("[data-topo]"); if (!v || !v.dataset.ok) return; delete v.dataset.ok; v.classList.remove("vivo"); toca(v); });
+matchMedia("(max-width: 800px)").addEventListener("change", () => { const v = $("[data-topo]"); if (!v) return; const c = copias.get(v); if (c) { clearTimeout(c.t); c.img.remove(); copias.delete(v); } if (!v.dataset.ok && !imagens) return; delete v.dataset.ok; v.classList.remove("vivo"); toca(v); });
 
 // ---- Respiração guiada
 const sopro = $(".respira b");
