@@ -65,6 +65,58 @@ if (topo && barra) {
   new IntersectionObserver(([e]) => { noContato = e.isIntersecting; poe(); if (noContato && !viu && ligado) { viu = true; mede("viu_contato"); } }, { threshold: .35 }).observe($("#contato"));
 }
 
+// ---- Etiqueta "Aberto agora" ao lado do WhatsApp. Só mostra o que é verdade: usa o horário de atendimento, no fuso do Rio.
+// Em feriado (e 24 e 31/12) não dá para saber se abre, então ela só convida a deixar mensagem.
+const pascoa = (ano) => { // cálculo da Páscoa no calendário gregoriano
+  const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100;
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  return Date.UTC(ano, Math.floor(n / 31) - 1, (n % 31) + 1);
+};
+const DIA = 864e5;
+const FIXOS = "01-01 01-20 04-21 04-23 05-01 09-07 10-12 11-02 11-15 11-20 12-24 12-25 12-31".split(" ");
+const MOVEIS = [-48, -47, -46, -2, 60]; // carnaval, cinzas, sexta-feira santa e Corpus Christi
+const incerto = (dia) => FIXOS.includes(new Date(dia).toISOString().slice(5, 10))
+  || MOVEIS.includes((dia - pascoa(new Date(dia).getUTCFullYear())) / DIA);
+// semana: de domingo a sábado, [abre, fecha] em minutos, ou null quando não abre
+const situacao = (semana, agora) => {
+  const p = {};
+  new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+    .formatToParts(agora).forEach((x) => { p[x.type] = +x.value; });
+  const hoje = Date.UTC(p.year, p.month - 1, p.day), minuto = p.hour * 60 + p.minute;
+  for (let k = 0; k < 8; k++) {
+    const dia = hoje + k * DIA, faixa = semana[new Date(dia).getUTCDay()];
+    if (!faixa || (!k && minuto >= faixa[1])) continue;
+    if (incerto(dia)) return {};
+    if (!k && minuto >= faixa[0]) return { fecha: faixa[1] };
+    return { abre: faixa[0], em: k, semana: new Date(dia).getUTCDay() };
+  }
+  return {};
+};
+const selo = $("[data-selo]");
+if (selo) {
+  const semana = JSON.parse(selo.dataset.selo), nota = selo.dataset.nota.split("|"), lingua = document.documentElement.lang.slice(0, 2);
+  const T = {
+    pt: { dias: ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], hoje: "hoje", amanha: "amanhã", hora: (h) => h + "h", aberto: "Aberto agora", ate: (h) => "até as " + h, recado: "Deixe sua mensagem", abre: (d, h) => `abrimos ${d} às ${h}`, logo: "respondemos assim que der" },
+    en: { dias: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], hoje: "today", amanha: "tomorrow", hora: (h) => (h % 12 || 12) + (h < 12 ? " am" : " pm"), aberto: "Open now", ate: (h) => "until " + h, recado: "Leave us a message", abre: (d, h) => `we open ${d} at ${h}`, logo: "we reply as soon as we can" },
+    es: { dias: ["el domingo", "el lunes", "el martes", "el miércoles", "el jueves", "el viernes", "el sábado"], hoje: "hoy", amanha: "mañana", hora: (h) => h + " h", aberto: "Abierto ahora", ate: (h) => "hasta las " + h, recado: "Deja tu mensaje", abre: (d, h) => `abrimos ${d} a las ${h}`, logo: "respondemos lo antes posible" },
+  }[lingua];
+  let naNota = false;
+  const escreve = () => {
+    const s = situacao(semana, new Date()), aberto = s.fecha !== undefined, hora = (m) => T.hora(m / 60);
+    const quando = s.em === 0 ? T.hoje : s.em === 1 ? T.amanha : T.dias[s.semana];
+    const [a, b] = naNota ? nota : aberto ? [T.aberto, T.ate(hora(s.fecha))] : [T.recado, s.abre === undefined ? T.logo : T.abre(quando, hora(s.abre))];
+    selo.innerHTML = `<em><b>${a}</b>${b}</em>`; selo.classList.toggle("aberto", aberto); selo.classList.toggle("do-google", naNota); selo.hidden = false;
+  };
+  escreve(); setInterval(escreve, 60000);
+  // Alterna com a nota do Google. No celular recolhe depois de lida, para não cobrir o texto da página
+  const troca = () => { selo.classList.add("troca"); setTimeout(() => { naNota = !naNota; escreve(); requestAnimationFrame(() => selo.classList.remove("troca")); }, 320); };
+  const comeca = () => { if (!matchMedia("(prefers-reduced-motion:reduce)").matches) setInterval(troca, 6000); setTimeout(() => selo.classList.add("recolhido"), 11500); };
+  const olho = new MutationObserver(() => { if (zap.classList.contains("vem")) { olho.disconnect(); comeca(); } });
+  olho.observe(zap, { attributes: true, attributeFilter: ["class"] });
+}
+
 // ---- Menu do celular
 {
   const abre = $(".menu-botao"), menu = $("#menu");

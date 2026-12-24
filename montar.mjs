@@ -10,6 +10,7 @@ const DADOS = {
   url: "https://aucarodontologia.com.br",
   whatsapp: "5521997399005",
   cro: "CRO-RJ 33559",        // CRO da Dra. Rafaela, ex.: "CRO-RJ 12345". Obrigatório pelo CFO antes de publicar.
+  horario: [null, [540, 1080], [540, 1080], [540, 1080], [540, 1080], [540, 1080], null], // de domingo a sábado, em minutos: das 9h às 18h
   croClinica: "", // Inscrição da clínica no CRO, se houver.
 };
 
@@ -80,7 +81,7 @@ for (const [i, { lang, base, locale, saida }] of LINGUAS.entries()) {
   const html = fonte.replace(/\{\{([\s\S]*?)\}\}/g, (_, s) => lado(s, i))
     .replace(/\[\[([A-Z_]+)\]\]/g, (m, nome) => PECAS[nome] ?? m)
     .replace(/\[\[WA:(.*?)\]\]/g, (_, m) => `https://wa.me/${DADOS.whatsapp}?text=${encodeURIComponent(m)}`)
-    .replaceAll("[[URL]]", DADOS.url).replaceAll("[[LANG]]", lang).replaceAll("[[BASE]]", base).replaceAll("[[LOCALE]]", locale).replace("[[IDIOMAS]]", idiomas(i)).replaceAll("[[V]]", versao).replaceAll("[[CRO]]", cro).replaceAll("[[CRO_CLINICA]]", DADOS.croClinica ? `, ${DADOS.croClinica}` : "")
+    .replaceAll("[[URL]]", DADOS.url).replaceAll("[[LANG]]", lang).replaceAll("[[BASE]]", base).replaceAll("[[LOCALE]]", locale).replace("[[IDIOMAS]]", idiomas(i)).replaceAll("[[V]]", versao).replaceAll("[[CRO]]", cro).replace("[[HORARIO]]", JSON.stringify(DADOS.horario)).replaceAll("[[CRO_CLINICA]]", DADOS.croClinica ? `, ${DADOS.croClinica}` : "")
     .replace("[[SCHEMA]]", () => schema(i)).replace("[[CASOS]]", () => CASOS.map((c) => caso(c, i)).join("\n"))
     .replace("[[FAQ]]", () => FAQ.map(([p, r]) => `    <details name="duvida"><summary>${lado(p, i)}</summary><p>${lado(r, i)}</p></details>`).join("\n"))
     .replace(/& (?=Saúde)/g, (m, pos, tudo) => (tudo.lastIndexOf("<script", pos) > tudo.lastIndexOf("</script>", pos) ? m : "&amp; "));

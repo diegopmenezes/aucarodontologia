@@ -164,6 +164,7 @@ export default {
   "sala": "sala",
   "Abrir no mapa": "Abrir en el mapa",
   "Horário": "Horario",
+  "5,0 no Google|17 avaliações": "5,0 en Google|17 reseñas",
   "Segunda a sexta, das 9h às 18h": "Lunes a viernes, de 9 a 18 h",
   "Dra. Rafaela Sant'Ana Aucar, cirurgiã-dentista": "Dra. Rafaela Sant'Ana Aucar, cirujana dentista",
   "Privacidade": "Privacidad (en portugués)",

@@ -282,6 +282,15 @@ footer a{display:inline-block;padding:9px 0}
 .zap .icone{width:26px;height:26px}
 .zap::before{content:"";position:absolute;inset:0;border:2px solid #0E6B43;border-radius:inherit;pointer-events:none;animation:onda 2.8s ease-out infinite}
 .zap:hover{transform:translateY(-3px)}
+/* etiqueta de horário ao lado do WhatsApp: no computador fica; no celular recolhe e deixa só o ponto no botão */
+.selo{position:absolute;right:calc(100% + 10px);top:50%;display:flex;align-items:center;gap:10px;padding:7px 16px 7px 13px;border-radius:14px;background:#fff;color:var(--tinta);font-size:.875rem;font-weight:400;font-style:normal;line-height:1.25;white-space:nowrap;box-shadow:0 12px 30px -12px rgba(0,0,0,.45);transform:translateY(-50%);transition:opacity .4s,transform .4s,visibility .4s}
+.selo[hidden]{display:none}
+.selo b{display:block;font-weight:500}
+.selo::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#B5697A}
+.selo.aberto::before{background:#0E6B43}
+.selo.do-google::before{content:"★";width:auto;height:auto;background:none;color:var(--vinho);font-size:1.1rem;line-height:1}
+.selo em{font-style:normal;transition:opacity .3s}
+.selo.troca em{opacity:0}
 .js .zap:not(.vem){opacity:0;visibility:hidden;transform:translateY(16px)}
 .parado .zap::before{animation:none;opacity:0}
 @keyframes onda{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.35,1.7);opacity:0}}
@@ -342,6 +351,9 @@ body,h1,h2,h3,summary,.motivos span,.plano strong,.dra dd,.nota-google b,.grade 
   address{padding:6px 20px}
   address p{grid-template-columns:minmax(0,1fr);gap:2px;padding:16px 0}
   .zap span{display:none}
+  .selo.recolhido{opacity:0;visibility:hidden;transform:translate(14px,-50%)}
+  .zap:has(.selo.recolhido)::after{content:"";position:absolute;right:1px;top:1px;width:15px;height:15px;border-radius:50%;border:2px solid #fff;background:#F0CDBD}
+  .zap:has(.selo.aberto.recolhido)::after{background:#3ED08A}
   .zap{width:58px;height:58px;padding:0;justify-content:center}
   .cookies{left:10px;right:10px;bottom:10px;width:auto;padding:14px 16px;font-size:.95rem;line-height:1.35}
   .cookies div{margin-top:10px}
