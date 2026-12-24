@@ -20,6 +20,7 @@ export default {
   "Dúvidas": "Preguntas",
   "Contato": "Contacto",
   "Agendar": "Reservar",
+  "Abrir ou fechar o menu": "Abrir o cerrar el menú",
   "Olá! Quero agendar uma avaliação.": "¡Hola! Quiero reservar una evaluación.",
   // Topo
   "Dentista em Ipanema: seu tempo vira <em>sorriso</em>": "Dentista en Ipanema: su tiempo se vuelve <em>sonrisa</em>",
@@ -28,6 +29,10 @@ export default {
   "Ver tratamentos": "Ver tratamientos",
   "Pausar animações": "Pausar animaciones",
   "Tocar animações": "Reproducir animaciones",
+  // Tempo
+  "O seu tempo": "Su tiempo",
+  "Animação: a ampulheta da logo, feita de pontos de luz, vira um sorriso": "Animación: el reloj de arena del logo, hecho de puntos de luz, se convierte en una sonrisa",
+  "A ampulheta do nosso logo lembra o que levamos a sério: <em>o seu tempo.</em> Cada tratamento é planejado individualmente, respeitando a singularidade de quem está na cadeira.": "El reloj de arena de nuestro logo recuerda lo que tomamos en serio: <em>su tiempo.</em> Cada tratamiento se planifica de forma individual, respetando la singularidad de quien está en el sillón.",
   // Motivos
   "O que você quer resolver?": "¿Qué quiere resolver?",
   "Perdi um dente": "Perdí un diente",
@@ -115,8 +120,9 @@ export default {
   "Dra. Rafaela Aucar, cirurgiã-dentista": "Dra. Rafaela Aucar, cirujana dentista",
   "Dra. Rafaela Aucar": "Dra. Rafaela Aucar",
   "Cirurgiã-dentista": "Cirujana dentista",
-  "A Aucar Odontologia & Saúde une tecnologia e atendimento próximo. Cada tratamento é planejado individualmente, respeitando a singularidade de quem está na cadeira.": "Aucar Odontologia & Saúde une tecnología y atención cercana. Cada tratamiento se planifica de forma individual, respetando la singularidad de quien está en el sillón.",
-  "A ampulheta do nosso logo lembra o que levamos a sério: o seu tempo.": "El reloj de arena de nuestro logo recuerda lo que tomamos en serio: su tiempo.",
+  "A Aucar Odontologia & Saúde une tecnologia e atendimento próximo, em um consultório com vista para o mar de Ipanema.": "Aucar Odontologia & Saúde une tecnología y atención cercana, en un consultorio con vista al mar de Ipanema.",
+  "Dra. Rafaela Aucar sentada no consultório": "Dra. Rafaela Aucar sentada en el consultorio",
+  "Agendar com a Dra. Rafaela": "Reservar con la Dra. Rafaela",
   "anos de experiência": "años de experiencia",
   "pacientes atendidos": "pacientes atendidos",
   " mil": " mil",

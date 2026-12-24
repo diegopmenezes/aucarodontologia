@@ -20,16 +20,17 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="[[LOCALE]]">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#EAD8CF">
+<meta name="theme-color" content="#FCF9F7">
 <link rel="icon" href="/img/icone.png" type="image/png">
-<link rel="preload" href="/fontes/lora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/topo.webp" media="(min-width: 801px)">
-<link rel="preload" as="image" href="/img/topo-m.webp" media="(max-width: 800px)">
+<link rel="preload" href="/fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fontes/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/img/dra-arco.webp" fetchpriority="high">
 <link rel="stylesheet" href="/estilo.css?v=[[V]]">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">[[SCHEMA]]</script>
 </head>
 <body>
+[[SIMBOLOS]]
 <a class="pular" href="#conteudo">{{Ir para o conteúdo||Skip to content}}</a>
 
 <div class="cookies" role="dialog" aria-label="{{Cookies||Cookies}}" hidden>
@@ -38,44 +39,54 @@
 </div>
 
 <header class="barra">
-  <a class="marca" href="[[BASE]]" aria-label="Aucar Odontologia"><img src="/img/ampulheta-vinho.webp" width="140" height="228" alt=""><span>Aucar</span></a>
-  <nav aria-label="{{Principal||Main}}">
+  <a class="marca" href="[[BASE]]" aria-label="Aucar Odontologia">[[MARCA]]</a>
+  <nav id="menu" aria-label="{{Principal||Main}}">
     <a href="#tratamentos">{{Tratamentos||Treatments}}</a>
     <a href="#casos">{{Casos||Cases}}</a>
     <a href="#dra-rafaela">{{Dra. Rafaela||Dr. Rafaela}}</a>
     <a href="#duvidas">{{Dúvidas||Questions}}</a>
     <a href="#contato">{{Contato||Contact}}</a>
+    <a class="botao no-menu" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação.||Hello! I would like to book an assessment.}}]]">[[ZAP]]{{Agendar pelo WhatsApp||Book on WhatsApp}}</a>
   </nav>
   <div class="idiomas" role="group" aria-label="{{Idiomas||Languages}}">[[IDIOMAS]]</div>
-  <a class="botao curto" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação.||Hello! I would like to book an assessment.}}]]">{{Agendar||Book}}</a>
+  <a class="botao curto" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação.||Hello! I would like to book an assessment.}}]]">[[ZAP]]{{Agendar||Book}}</a>
+  <button class="menu-botao" type="button" aria-controls="menu" aria-expanded="false" aria-label="{{Abrir ou fechar o menu||Open or close the menu}}"><i></i><i></i><i></i></button>
 </header>
 
 <main id="conteudo">
 <section class="topo" aria-labelledby="titulo">
-  <div class="cena" aria-hidden="true">
-    <picture><source media="(max-width: 800px)" srcset="/img/topo-m.webp" width="1080" height="1200"><img src="/img/topo.webp" width="1600" height="900" alt="" fetchpriority="high"></picture>
-    <video muted loop playsinline preload="none" data-topo></video>
-  </div>
   <div class="frase">
     <h1 id="titulo">{{Dentista em Ipanema: seu tempo vira <em>sorriso</em>||Dentist in Ipanema: your time becomes a <em>smile</em>}}</h1>
     <p>{{Implante, lentes de contato dental, Invisalign e atendimento com sedação para quem tem medo. Tudo planejado para o seu caso, no Fórum de Ipanema.||Implants, veneers, Invisalign and sedation for anxious patients. All planned around you, at Fórum de Ipanema.}}</p>
     <div class="acoes">
-      <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação.||Hello! I would like to book an assessment.}}]]">{{Agendar avaliação no WhatsApp||Book on WhatsApp}}</a>
-      <a class="fio" href="#tratamentos">{{Ver tratamentos||See treatments}}</a>
+      <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação.||Hello! I would like to book an assessment.}}]]">[[ZAP]]{{Agendar avaliação no WhatsApp||Book on WhatsApp}}</a>
+      <a class="botao linha" href="#tratamentos">{{Ver tratamentos||See treatments}}</a>
     </div>
   </div>
-  <button class="pausa" type="button" data-pausa data-pausar="{{Pausar animações||Pause animations}}" data-tocar="{{Tocar animações||Play animations}}" hidden>{{Pausar animações||Pause animations}}</button>
+  <div class="arco">
+    [[LINHA_TOPO]]
+    <div class="nicho"><img class="figura" src="/img/dra-arco.webp" width="860" height="1324" alt="{{Dra. Rafaela Aucar, cirurgiã-dentista||Dr. Rafaela Aucar, dentist}}" fetchpriority="high"></div>
+    <img class="figura figura-topo" src="/img/dra-arco.webp" width="860" height="1324" alt="" aria-hidden="true">
+  </div>
+</section>
+
+<section class="tempo" aria-label="{{O seu tempo||Your time}}">
+  <div class="cena">
+    <video muted loop playsinline preload="none" poster="/img/topo-m.webp" data-filme="topo-m" width="800" height="888" aria-label="{{Animação: a ampulheta da logo, feita de pontos de luz, vira um sorriso||Animation: the hourglass in the logo, made of points of light, turns into a smile}}"></video>
+    <button class="pausa" type="button" data-pausa data-pausar="{{Pausar animações||Pause animations}}" data-tocar="{{Tocar animações||Play animations}}" hidden>{{Pausar animações||Pause animations}}</button>
+  </div>
+  <p class="acende" data-entra>[[ACENDE:{{A ampulheta do nosso logo lembra o que levamos a sério: <em>o seu tempo.</em> Cada tratamento é planejado individualmente, respeitando a singularidade de quem está na cadeira.||The hourglass in our logo stands for something we take seriously: <em>your time.</em> Each treatment is planned individually, respecting the person in the chair.}}]]</p>
 </section>
 
 <section class="motivos" id="tratamentos" aria-labelledby="t-motivos">
-  <h2 id="t-motivos">{{O que você quer resolver?||What would you like to solve?}}</h2>
+  <div class="cabeca"><h2 id="t-motivos">{{O que você quer resolver?||What would you like to solve?}}</h2></div>
   <ul>
-    <li><a href="#t1"><span>{{Perdi um dente||I lost a tooth}}</span><small>{{Implante dentário||Dental implant}}</small></a></li>
-    <li><a href="#t2"><span>{{Quero mudar meu sorriso||I want a new smile}}</span><small>{{Lentes e clareamento||Veneers and whitening}}</small></a></li>
-    <li><a href="#t3"><span>{{Meus dentes estão tortos||My teeth are crooked}}</span><small>{{Invisalign e ortodontia||Invisalign and orthodontics}}</small></a></li>
-    <li><a href="#t4"><span>{{Tenho medo de dentista||I am afraid of the dentist}}</span><small>{{Sedação com óxido nitroso||Nitrous oxide sedation}}</small></a></li>
-    <li><a href="#t5"><span>{{É para meus pais||It is for my parents}}</span><small>{{Odontologia para idosos||Senior dentistry}}</small></a></li>
-    <li><a href="#t6"><span>{{É para meu filho||It is for my child}}</span><small>{{Odontopediatria||Pediatric dentistry}}</small></a></li>
+    <li><a href="#t1"><span>{{Perdi um dente||I lost a tooth}}</span><small>{{Implante dentário||Dental implant}}</small>[[SETA]]</a></li>
+    <li><a href="#t2"><span>{{Quero mudar meu sorriso||I want a new smile}}</span><small>{{Lentes e clareamento||Veneers and whitening}}</small>[[SETA]]</a></li>
+    <li><a href="#t3"><span>{{Meus dentes estão tortos||My teeth are crooked}}</span><small>{{Invisalign e ortodontia||Invisalign and orthodontics}}</small>[[SETA]]</a></li>
+    <li><a href="#t4"><span>{{Tenho medo de dentista||I am afraid of the dentist}}</span><small>{{Sedação com óxido nitroso||Nitrous oxide sedation}}</small>[[SETA]]</a></li>
+    <li><a href="#t5"><span>{{É para meus pais||It is for my parents}}</span><small>{{Odontologia para idosos||Senior dentistry}}</small>[[SETA]]</a></li>
+    <li><a href="#t6"><span>{{É para meu filho||It is for my child}}</span><small>{{Odontopediatria||Pediatric dentistry}}</small>[[SETA]]</a></li>
   </ul>
 </section>
 
@@ -92,7 +103,7 @@
       <p>{{Um dente que falta muda o jeito de comer, de falar e de sorrir. O implante repõe esse dente com uma peça fixa, feita para acompanhar a cor e a forma dos seus.||A missing tooth changes how you eat, speak and smile. An implant replaces it with a fixed piece made to follow the shade and shape of your own teeth.}}</p>
       <p>{{Também fazemos prótese sobre implante, para quem perdeu vários dentes. O objetivo é devolver mastigação, conforto e estética com aparência natural.||We also make implant-supported prostheses for people who have lost several teeth. The aim is to restore chewing, comfort and a natural look.}}</p>
       <p class="ressalva">{{Cada pessoa responde de um jeito: as imagens não são promessa de resultado.||Every person responds differently: the images do not promise results.}}</p>
-      <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero uma avaliação para implante dentário.||Hello! I would like an assessment for a dental implant.}}]]">{{Avaliar meu caso de implante||Ask about implants}}</a>
+      <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero uma avaliação para implante dentário.||Hello! I would like an assessment for a dental implant.}}]]">[[ZAP]]{{Avaliar meu caso de implante||Ask about implants}}</a>
     </div>
   </article>
 
@@ -100,12 +111,12 @@
     <div class="texto">
       <h3 id="t-plano">{{Veja uma prévia do sorriso <em>antes</em> de começar||See a preview of your smile <em>before</em> you start}}</h3>
       <p>{{Seu tratamento começa no computador. A dentista estuda a sua boca em 3D, desenha o sorriso e mostra o mockup, para vocês decidirem juntos.||Your treatment starts on the computer. The dentist studies your mouth in 3D, designs the smile and shows you the mockup, so you decide together.}}</p>
-      <ol>
+      <ol data-entra>
         <li><strong>{{Exame em 3D||3D examination}}</strong>{{Tomografia e escaneamento mostram dentes, gengiva e osso por completo.||A CT scan and digital scan show teeth, gums and bone in full.}}</li>
         <li><strong>{{Mockup do sorriso||Smile mockup}}</strong>{{Você vê uma prévia do formato e do tamanho dos dentes e pede ajustes antes de começar.||You see a preview of the shape and size of the teeth and ask for changes before starting.}}</li>
         <li><strong>{{Cirurgia guiada||Guided surgery}}</strong>{{Um guia feito sob medida leva o planejamento do computador para o tratamento.||A custom-made guide carries the plan from the computer to the treatment.}}</li>
       </ol>
-      <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero saber sobre o planejamento em 3D e o mockup do sorriso.||Hello! I would like to know about 3D planning and the smile mockup.}}]]">{{Quero ver meu planejamento||I want to see my plan}}</a>
+      <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero saber sobre o planejamento em 3D e o mockup do sorriso.||Hello! I would like to know about 3D planning and the smile mockup.}}]]">[[ZAP]]{{Quero ver meu planejamento||I want to see my plan}}</a>
       <p class="ressalva">{{O mockup é uma simulação para planejar e conversar, não uma promessa de resultado.||The mockup is a simulation for planning and discussion, not a promise of results.}}</p>
     </div>
     <figure class="tela">
@@ -123,7 +134,7 @@
       <h2>{{Lentes de contato dental e facetas de porcelana||Dental veneers and porcelain facets}}</h2>
       <p>{{São lâminas finas de porcelana coladas na frente do dente. Elas mudam cor, forma e tamanho, e o desenho é planejado para combinar com o seu rosto.||Thin porcelain shells bonded to the front of the tooth. They change shade, shape and size, designed to suit your face.}}</p>
       <p>{{Quando o que incomoda é só a cor, o clareamento dental pode ser suficiente. A avaliação mostra qual caminho faz sentido.||When only the shade bothers you, whitening may be enough. The assessment shows which path makes sense.}}</p>
-      <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero uma avaliação para lentes de contato dental ou clareamento.||Hello! I would like an assessment for veneers or whitening.}}]]">{{Planejar meu sorriso||Plan my smile}}</a>
+      <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero uma avaliação para lentes de contato dental ou clareamento.||Hello! I would like an assessment for veneers or whitening.}}]]">[[ZAP]]{{Planejar meu sorriso||Plan my smile}}</a>
     </div>
   </article>
 
@@ -136,7 +147,7 @@
       <h2>{{Invisalign e ortodontia na Zona Sul||Invisalign and orthodontics}}</h2>
       <p>{{O alinhador é transparente e removível: você tira para comer e escovar os dentes. Cada etapa move os dentes um pouco, seguindo o planejamento.||The aligner is clear and removable: take it out to eat and brush. Each stage moves the teeth a little, following the plan.}}</p>
       <p>{{Também trabalhamos com aparelhos fixos e removíveis, quando são a melhor indicação para o caso.||We also work with fixed and removable braces when they are the best fit for the case.}}</p>
-      <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero uma avaliação para Invisalign ou aparelho.||Hello! I would like an assessment for Invisalign or braces.}}]]">{{Saber se é para mim||See if it suits me}}</a>
+      <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero uma avaliação para Invisalign ou aparelho.||Hello! I would like an assessment for Invisalign or braces.}}]]">[[ZAP]]{{Saber se é para mim||See if it suits me}}</a>
     </div>
   </article>
 </div>
@@ -147,7 +158,7 @@
     <h2 id="t-calma">{{Medo de dentista? Respire.||Afraid of the dentist? Breathe.}}</h2>
     <p>{{O óxido nitroso é uma sedação leve, inalada por uma máscara no nariz. Você continua acordado e conversando, só que mais relaxado.||Nitrous oxide is a light sedation inhaled through a nose mask. You stay awake and talking, only more relaxed.}}</p>
     <p>{{É uma opção para quem adia a consulta por ansiedade. A indicação depende da avaliação da sua saúde.||It is an option for people who put off visits because of anxiety. It depends on an assessment of your health.}}</p>
-    <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Tenho medo de dentista e quero saber sobre a sedação com óxido nitroso.||Hello! I am anxious about the dentist and would like to know about nitrous oxide sedation.}}]]">{{Conversar sobre sedação||Talk about sedation}}</a>
+    <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Tenho medo de dentista e quero saber sobre a sedação com óxido nitroso.||Hello! I am anxious about the dentist and would like to know about nitrous oxide sedation.}}]]">[[ZAP]]{{Conversar sobre sedação||Talk about sedation}}</a>
   </div>
 </section>
 
@@ -155,12 +166,12 @@
   <article id="t5">
     <h2>{{Odontologia para idosos||Senior dentistry}}</h2>
     <p>{{Próteses, implantes e reabilitação para quem quer voltar a mastigar e sorrir com conforto. O ritmo do tratamento respeita a saúde e a rotina de cada pessoa.||Prostheses, implants and rehabilitation for people who want to chew and smile in comfort again. The pace respects each person's health and routine.}}</p>
-    <a class="fio" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação para uma pessoa idosa.||Hello! I would like to book an assessment for an elderly person.}}]]">{{Agendar para meus pais||Book for my parents}}</a>
+    <a class="elo" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação para uma pessoa idosa.||Hello! I would like to book an assessment for an elderly person.}}]]">{{Agendar para meus pais||Book for my parents}}[[SETA]]</a>
   </article>
   <article id="t6">
     <h2>{{Odontopediatria em Ipanema||Pediatric dentistry in Ipanema}}</h2>
     <p>{{Consulta acolhedora, explicada na língua da criança. A ideia é criar cedo uma relação tranquila com o dentista e com o cuidado diário.||Gentle visits, explained in the child's language. The idea is to build an easy relationship with the dentist and daily care early on.}}</p>
-    <a class="fio" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma consulta de odontopediatria.||Hello! I would like to book a pediatric dentistry visit.}}]]">{{Agendar para meu filho||Book for my child}}</a>
+    <a class="elo" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma consulta de odontopediatria.||Hello! I would like to book a pediatric dentistry visit.}}]]">{{Agendar para meu filho||Book for my child}}[[SETA]]</a>
   </article>
 </section>
 
@@ -176,18 +187,20 @@
 </section>
 
 <section class="dra" id="dra-rafaela" aria-labelledby="t-dra">
-  <img class="sala" src="/img/sala.webp" width="1600" height="800" loading="lazy" alt="{{Consultório da Aucar em Ipanema, com janela grande e vista para o mar||Aucar clinic in Ipanema, with a large window and sea view}}">
-  <img class="retrato" src="/img/dra-recorte.webp" width="560" height="660" loading="lazy" alt="{{Dra. Rafaela Aucar, cirurgiã-dentista||Dr. Rafaela Aucar, dentist}}">
+  <div class="fotos" data-entra>
+    <figure class="sala"><img src="/img/sala-mar.webp" width="854" height="1067" loading="lazy" alt="{{Consultório da Aucar em Ipanema, com janela grande e vista para o mar||Aucar clinic in Ipanema, with a large window and sea view}}"></figure>
+    <figure class="pessoa"><img src="/img/dra-foto.webp" width="619" height="825" loading="lazy" alt="{{Dra. Rafaela Aucar sentada no consultório||Dr. Rafaela Aucar sitting in her clinic}}"></figure>
+  </div>
   <div class="texto">
     <h2 id="t-dra">{{Dra. Rafaela Aucar||Dr. Rafaela Aucar}}</h2>
     <p class="cargo">Rafaela Sant'Ana Aucar<br>{{Cirurgiã-dentista||Dentist}}[[CRO]]</p>
-    <p>{{A Aucar Odontologia & Saúde une tecnologia e atendimento próximo. Cada tratamento é planejado individualmente, respeitando a singularidade de quem está na cadeira.||Aucar Odontologia & Saúde brings together technology and close, personal care. Each treatment is planned individually, respecting the person in the chair.}}</p>
-    <p>{{A ampulheta do nosso logo lembra o que levamos a sério: o seu tempo.||The hourglass in our logo stands for something we take seriously: your time.}}</p>
+    <p>{{A Aucar Odontologia & Saúde une tecnologia e atendimento próximo, em um consultório com vista para o mar de Ipanema.||Aucar Odontologia & Saúde brings together technology and close, personal care, in an office overlooking the sea in Ipanema.}}</p>
     <dl>
       <div><dt>{{anos de experiência||years of experience}}</dt><dd><span data-conta="20">20</span>+</dd></div>
       <div><dt>{{pacientes atendidos||patients seen}}</dt><dd><span data-conta="3">3</span>{{ mil||k}}+</dd></div>
       <div><dt>{{áreas de atendimento||areas of care}}</dt><dd><span data-conta="10">10</span>+</dd></div>
     </dl>
+    <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação.||Hello! I would like to book an assessment.}}]]">[[ZAP]]{{Agendar com a Dra. Rafaela||Book with Dr. Rafaela}}</a>
   </div>
 </section>
 
@@ -201,7 +214,7 @@
     <li><h3>{{Calma para quem tem medo||Calm for anxious patients}}</h3><p>{{Há relato de que os fones de ouvido, a TV e a vista do consultório ajudam a relaxar durante a consulta.||One account says the headphones, the TV and the view from the office help you relax during the visit.}}</p></li>
     <li><h3>{{Experiência||Experience}}</h3><p>{{As avaliações também citam os anos de profissão e a dedicação da dentista a cada paciente.||Reviews also mention the dentist's years in practice and her dedication to each patient.}}</p></li>
   </ul>
-  <a class="fio" href="https://www.google.com/maps?cid=11508375039232132804" target="_blank" rel="noopener">{{Ler todas as avaliações no Google||Read all the reviews on Google}}</a>
+  <a class="elo" href="https://www.google.com/maps?cid=11508375039232132804" target="_blank" rel="noopener">{{Ler todas as avaliações no Google||Read all the reviews on Google}}[[SETA]]</a>
 </section>
 
 <section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
@@ -212,29 +225,30 @@
 </section>
 
 <section class="contato escuro" id="contato" aria-labelledby="t-contato">
-  <div>
+  <div class="convite">
+    [[AMPULHETA]]
     <h2 id="t-contato">{{Agende sua avaliação em Ipanema||Book your assessment in Ipanema}}</h2>
     <div class="acoes">
-      <a class="botao claro" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação.||Hello! I would like to book an assessment.}}]]">{{Chamar no WhatsApp||Message on WhatsApp}}</a>
+      <a class="botao claro" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação.||Hello! I would like to book an assessment.}}]]">[[ZAP]]{{Chamar no WhatsApp||Message on WhatsApp}}</a>
       <a class="fio" data-contato="telefone" href="tel:+5521997399005">{{Ligar: (21) 99739-9005||Call: +55 21 99739-9005}}</a>
     </div>
   </div>
   <address>
-    <p><strong>{{Endereço||Address}}</strong>Fórum de Ipanema<br>Rua Visconde de Pirajá, 351, {{sala||suite}} 1019<br>Ipanema, Rio de Janeiro, RJ<br>22410-003<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Aucar+Odontologia+Rua+Visconde+de+Piraj%C3%A1+351+Ipanema" target="_blank" rel="noopener">{{Abrir no mapa||Open in maps}}</a></p>
-    <p><strong>{{Horário||Hours}}</strong>{{Segunda a sexta, das 9h às 18h||Monday to Friday, 9 am to 6 pm}}</p>
-    <p><strong>Instagram</strong><a href="https://www.instagram.com/drarafaelaaucar" target="_blank" rel="noopener">@drarafaelaaucar</a></p>
+    <p><strong>{{Endereço||Address}}</strong><span>Fórum de Ipanema<br>Rua Visconde de Pirajá, 351, {{sala||suite}} 1019<br>Ipanema, Rio de Janeiro, RJ<br>22410-003<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Aucar+Odontologia+Rua+Visconde+de+Piraj%C3%A1+351+Ipanema" target="_blank" rel="noopener">{{Abrir no mapa||Open in maps}}</a></span></p>
+    <p><strong>{{Horário||Hours}}</strong><span>{{Segunda a sexta, das 9h às 18h||Monday to Friday, 9 am to 6 pm}}</span></p>
+    <p><strong>Instagram</strong><span><a href="https://www.instagram.com/drarafaelaaucar" target="_blank" rel="noopener">@drarafaelaaucar</a></span></p>
   </address>
 </section>
 </main>
 
 <footer class="escuro">
-  <img src="/img/logo-branco.webp" width="340" height="372" alt="Aucar Odontologia & Saúde" loading="lazy">
+  [[LOGO]]
   <p>Aucar Odontologia & Saúde[[CRO_CLINICA]]<br>{{Dra. Rafaela Sant'Ana Aucar, cirurgiã-dentista||Dr. Rafaela Sant'Ana Aucar, dentist}}[[CRO]]</p>
   <p><a href="/privacidade/">{{Privacidade||Privacy (Portuguese)}}</a> <button type="button" data-cookies hidden>{{Preferências de cookies||Cookie preferences}}</button><br>© 2026 Aucar Odontologia</p>
 </footer>
 
-<a class="zap" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação.||Hello! I would like to book an assessment.}}]]"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.500-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.800-1 1.700-.7 2.700.6 2.200 2.700 4.500 5.400 5.500 1.900.7 2.700.6 3.500.1.500-.3 1-.9 1.100-1.300.1-.500.1-.8 0-.9l-.5-.2Z"/></svg><span>{{Agendar pelo WhatsApp||Book on WhatsApp}}</span></a>
+<a class="zap" data-contato="whatsapp" href="[[WA:{{Olá! Quero agendar uma avaliação.||Hello! I would like to book an assessment.}}]]">[[ZAP]]<span>{{Agendar pelo WhatsApp||Book on WhatsApp}}</span></a>
 
-<script src="/site.js?v=[[V]]" defer></script>
+<script src="/site.js?v=[[V]]" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

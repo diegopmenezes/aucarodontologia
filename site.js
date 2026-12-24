@@ -57,11 +57,25 @@ document.addEventListener("click", (e) => { const a = e.target.closest("[data-co
 // ---- Barra e botão fixo
 const barra = $(".barra"), zap = $(".zap"), topo = $(".topo");
 if (topo && barra) {
-  new IntersectionObserver(([e]) => barra.classList.toggle("rolou", e.intersectionRatio < .94), { threshold: [0, .94, 1] }).observe(topo);
+  const rola = () => barra.classList.toggle("rolou", scrollY > 8);
+  addEventListener("scroll", rola, { passive: true }); rola();
   let noTopo = true, noContato = false; const poe = () => zap.classList.toggle("vem", !noTopo && !noContato);
   new IntersectionObserver(([e]) => { noTopo = e.isIntersecting; poe(); }, { rootMargin: "-35% 0px 0px" }).observe(topo);
   let viu = false;
   new IntersectionObserver(([e]) => { noContato = e.isIntersecting; poe(); if (noContato && !viu && ligado) { viu = true; mede("viu_contato"); } }, { threshold: .35 }).observe($("#contato"));
+}
+
+// ---- Menu do celular
+{
+  const abre = $(".menu-botao"), menu = $("#menu");
+  if (abre && menu) {
+    const poe = (sim) => { menu.classList.toggle("aberto", sim); abre.setAttribute("aria-expanded", sim); };
+    const aberto = () => menu.classList.contains("aberto");
+    abre.addEventListener("click", () => poe(!aberto()));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) poe(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && aberto()) { poe(false); abre.focus(); } });
+    document.addEventListener("click", (e) => { if (aberto() && !e.target.closest(".barra")) poe(false); });
+  }
 }
 
 // ---- Vídeos: carregam perto da tela, tocam só enquanto aparecem
@@ -70,10 +84,9 @@ let parado = Boolean(economia), recusado = false, imagens = false;
 // imagens: o celular barrou os vídeos (economia de bateria) e as mesmas animações entram como imagens animadas, que ele não barra.
 // recusado: nem as imagens vieram; sobra o botão "Tocar animações".
 const visiveis = new Set();
-const nomeDe = (v) => v.dataset.filme || (matchMedia("(max-width: 800px)").matches ? "topo-m" : "topo");
 function fonte(v) {
   if (v.dataset.ok) return; v.dataset.ok = 1;
-  v.src = `/video/${nomeDe(v)}.mp4`;
+  v.src = `/video/${v.dataset.filme}.mp4`;
   v.load();
 }
 function toca(v) {
@@ -88,7 +101,7 @@ function copia(v) {
   if (!c) {
     c = { img: Object.assign(new Image(), { alt: "", className: "copia", hidden: true }) };
     copias.set(v, c); v.after(c.img);
-    c.pronto = fetch(`/video/${nomeDe(v)}.webp`).then((r) => (r.ok ? r.blob() : Promise.reject(new Error("sem imagem animada")))).then((b) => { c.blob = b; });
+    c.pronto = fetch(`/video/${v.dataset.filme}.webp`).then((r) => (r.ok ? r.blob() : Promise.reject(new Error("sem imagem animada")))).then((b) => { c.blob = b; });
   }
   c.pronto.then(() => roda(v, c), () => { if (!imagens) return; semCopias(); recusado = true; mostra(); });
 }
@@ -128,9 +141,6 @@ if (videos.length) {
   });
 }
 
-// Tela que muda de tamanho ou gira: troca o vídeo do topo pelo do formato certo
-matchMedia("(max-width: 800px)").addEventListener("change", () => { const v = $("[data-topo]"); if (!v) return; const c = copias.get(v); if (c) { clearTimeout(c.t); c.img.remove(); copias.delete(v); } if (!v.dataset.ok && !imagens) return; delete v.dataset.ok; v.classList.remove("vivo"); toca(v); });
-
 // ---- Respiração guiada
 const sopro = $(".respira b");
 if (sopro) { const c = $(".respira i"); let ant = ""; c.addEventListener("animationiteration", () => { ant = ""; }); setInterval(() => { const a = c.getAnimations()[0]; if (!a || parado) return; const f = (a.currentTime % 8000) < 4000 ? "inspira" : "expira"; if (f !== ant) { ant = f; sopro.textContent = sopro.dataset[f]; } }, 250); }
@@ -169,9 +179,19 @@ $$(".compara").forEach((c) => {
   if (olhoCasos) olhoCasos.observe(c);
 });
 
+// ---- Desenhos que começam sozinhos quando aparecem (frase que acende, linha dos passos, foto da sala).
+// Valem também com "reduzir movimento": são curtos e não deslocam a página.
+{
+  const entram = $$("[data-entra]");
+  if ("IntersectionObserver" in window) {
+    const olho = new IntersectionObserver((L) => L.filter((e) => e.isIntersecting).forEach((e) => { e.target.classList.add("visto"); olho.unobserve(e.target); }), { rootMargin: "0px 0px -18% 0px" });
+    entram.forEach((a) => olho.observe(a));
+  } else entram.forEach((a) => a.classList.add("visto"));
+}
+
 // ---- Entradas ao rolar e números
 if (!calmo.matches && "IntersectionObserver" in window) {
-  const alvos = $$(".motivos h2, .motivos li, .palco .texto, .plano > *, .calma .texto, .familia article > *, .cabeca, .grade figure, .dra .texto, .dra .retrato, .duvidas > *, .contato > *");
+  const alvos = $$(".motivos li, .palco > *, .plano > *, .calma .texto, .familia article, .cabeca, .grade figure, .dra .texto, .dizem li, .duvidas > *, .contato > *");
   const olho = new IntersectionObserver((L) => L.filter((e) => e.isIntersecting).forEach((e, i) => { e.target.style.transitionDelay = i * 70 + "ms"; e.target.classList.add("visto"); olho.unobserve(e.target); }), { rootMargin: "0px 0px -8% 0px" });
   alvos.forEach((a) => { if (a.getBoundingClientRect().top > innerHeight) { a.classList.add("surge"); olho.observe(a); } });
   const nums = new IntersectionObserver((L) => L.filter((e) => e.isIntersecting).forEach((e) => { nums.unobserve(e.target); const fim = +e.target.dataset.conta, t0 = performance.now(); (function anda(t) { const k = Math.min(1, Math.max(0, (t - t0) / 1400)); e.target.textContent = Math.round(fim * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(anda); })(t0); }), { threshold: 1 });
