@@ -135,8 +135,39 @@ matchMedia("(max-width: 800px)").addEventListener("change", () => { const v = $(
 const sopro = $(".respira b");
 if (sopro) { const c = $(".respira i"); let ant = ""; c.addEventListener("animationiteration", () => { ant = ""; }); setInterval(() => { const a = c.getAnimations()[0]; if (!a || parado) return; const f = (a.currentTime % 8000) < 4000 ? "inspira" : "expira"; if (f !== ant) { ant = f; sopro.textContent = sopro.dataset[f]; } }, 250); }
 
-// ---- Comparador dos casos
-$$(".compara").forEach((c) => $("input", c).addEventListener("input", (e) => c.style.setProperty("--x", e.target.value + "%")));
+// ---- Comparador dos casos: ao chegar na foto, a linha passeia sozinha para mostrar que dá para arrastar.
+// Vale também com "reduzir movimento": é curta, fica dentro da foto e explica como usar.
+const PASSEIO = [50, 18, 82, 50], PASSEIO_MS = 3200, aoAparecer = new Map();
+// Fotos que chegam juntas começam uma depois da outra
+const olhoCasos = "IntersectionObserver" in window && new IntersectionObserver((L) => { L.filter((e) => e.isIntersecting).forEach((e, i) => aoAparecer.get(e.target)(true, i)); L.filter((e) => !e.isIntersecting).forEach((e) => aoAparecer.get(e.target)(false)); }, { rootMargin: "-30% 0px" });
+$$(".compara").forEach((c) => {
+  const entrada = $("input", c); let quadro = 0, espera = 0, toque = null, mexeu = false;
+  const poe = (x) => { const v = Math.max(0, Math.min(100, x)); c.style.setProperty("--x", v + "%"); entrada.value = Math.round(v); c.classList.toggle("sem-inicio", v < 32); c.classList.toggle("sem-fim", v > 68); };
+  const para = () => { clearTimeout(espera); cancelAnimationFrame(quadro); };
+  const passeia = (atraso) => {
+    para(); let inicio = 0;
+    const anda = (t) => {
+      inicio = inicio || t;
+      const k = Math.min(1, (t - inicio) / PASSEIO_MS) * (PASSEIO.length - 1), i = Math.min(PASSEIO.length - 2, Math.floor(k)), f = k - i;
+      poe(PASSEIO[i] + (PASSEIO[i + 1] - PASSEIO[i]) * (f < .5 ? 2 * f * f : 1 - (2 - 2 * f) ** 2 / 2));
+      if (k < PASSEIO.length - 1) quadro = requestAnimationFrame(anda);
+    };
+    espera = setTimeout(() => { quadro = requestAnimationFrame(anda); }, atraso);
+  };
+  const pega = () => { mexeu = true; para(); };
+  const segue = (e) => { const r = c.getBoundingClientRect(); poe((e.clientX - r.left) / r.width * 100); };
+  const agarra = (e) => { toque.pegou = true; pega(); try { c.setPointerCapture(e.pointerId); } catch { /* navegador antigo */ } segue(e); };
+  // Dedo que só rola a página por cima da foto não conta como arrastar: a demonstração continua
+  c.addEventListener("pointerdown", (e) => { if (e.button || !e.isPrimary) return; toque = { id: e.pointerId, x: e.clientX, y: e.clientY }; if (e.pointerType !== "touch") agarra(e); });
+  c.addEventListener("pointermove", (e) => { if (!toque || e.pointerId !== toque.id) return; if (toque.pegou) return segue(e); const dx = Math.abs(e.clientX - toque.x); if (dx > 6 && dx > Math.abs(e.clientY - toque.y)) agarra(e); });
+  c.addEventListener("pointerup", (e) => { if (!toque || e.pointerId !== toque.id) return; if (!toque.pegou) agarra(e); toque = null; });
+  c.addEventListener("pointercancel", () => { toque = null; });
+  entrada.addEventListener("input", () => { pega(); poe(+entrada.value); });
+  entrada.addEventListener("focus", pega);
+  c.classList.add("solto");
+  aoAparecer.set(c, (chegou, i) => { if (mexeu) return; if (!chegou) { para(); poe(50); } else if (!parado || economia) passeia(500 + i * 350); });
+  if (olhoCasos) olhoCasos.observe(c);
+});
 
 // ---- Entradas ao rolar e números
 if (!calmo.matches && "IntersectionObserver" in window) {
