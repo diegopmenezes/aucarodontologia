@@ -10,7 +10,7 @@ img,video{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:var(--serifa);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--tinta);text-wrap:balance;margin:0}
 h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.02}
 h2{font-size:clamp(2.1rem,4.4vw,3.5rem)}
-h1 em,h2 em,h3 em,.acende em{font-style:italic;color:var(--vinho)}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--vinho)}
 p{margin:0;text-wrap:pretty}
 a{color:var(--vinho);text-underline-offset:3px}
 svg.icone{width:1.2em;height:1.2em;flex:none}
@@ -63,7 +63,7 @@ svg.icone{width:1.2em;height:1.2em;flex:none}
 .frase .acoes{margin-top:34px}
 .arco{position:relative;justify-self:center;width:min(100%,456px);aspect-ratio:727/955;margin-right:24px}
 .nicho{position:absolute;inset:12.57% 0 0;overflow:hidden;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#F1E1D8,#DDBBA9)}
-.figura{position:absolute;left:7.4%;bottom:0;width:85.2%;max-width:none;height:auto}
+.figura{position:absolute;left:1.8%;bottom:0;width:98.2%;max-width:none;height:auto}
 .figura-topo{z-index:2;clip-path:inset(0 0 72% 0);pointer-events:none}
 .traco{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:var(--traco)}
 .risca{stroke-dasharray:1 1}
@@ -87,15 +87,21 @@ svg.icone{width:1.2em;height:1.2em;flex:none}
 @keyframes goteja{0%,5%{opacity:0;stroke-dashoffset:0}8%,78%{opacity:1}82%,100%{opacity:0;stroke-dashoffset:-140}}
 .parado .cai-cima,.parado .cai-baixo,.parado .cai-fio{animation-play-state:paused}
 
-/* tempo: o filme da ampulheta ao lado da frase que acende (o fundo é a cor do filme) */
-.tempo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(28px,4vw,56px) var(--margem);background:var(--rose)}
-.cena{position:relative;display:grid;justify-items:center}
-.cena video,.cena .copia{width:min(100%,440px);aspect-ratio:800/888;object-fit:cover;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
-.cena .copia{position:absolute;top:0}
-.acende{font:500 clamp(1.75rem,3.3vw,2.75rem)/1.22 var(--serifa);letter-spacing:-.005em;color:var(--tinta)}
-.js .acende span{opacity:.16}
-.js .acende.visto span{animation:acende .7s calc(var(--n)*60ms + .15s) ease-out both}
-@keyframes acende{from{opacity:.16}to{opacity:1}}
+/* no topo a areia cai uma vez só e o montinho vira sorriso (o resto está em src/traco.mjs) */
+.traco-ampulheta .cai-cima{animation:desce-uma 2.2s 2.8s linear both}
+.traco-ampulheta .cai-baixo{animation:junta-uma 2.2s 2.8s linear both}
+.traco-ampulheta .cai-fio{animation:goteja-uma 2.2s 2.8s linear both}
+@keyframes desce-uma{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
+@keyframes junta-uma{from{transform:scaleY(.14)}to{transform:none}}
+@keyframes goteja-uma{0%{opacity:0;stroke-dashoffset:0}8%,90%{opacity:1}100%{opacity:0;stroke-dashoffset:-60}}
+.traco-sorriso{fill:var(--vinho)}
+.dentes{fill:#fff;stroke:var(--vinho);stroke-width:1}
+.riscos{fill:none;stroke:var(--nude);stroke-width:1.6}
+.estrela{fill:#fff;stroke:var(--traco);stroke-width:.8}
+
+/* o botão de pausar as animações fica junto do filme do planejamento */
+.cena{position:relative;display:grid;justify-items:center;gap:6px}
+.cena .tela{width:100%}
 .pausa{min-height:44px;padding:0 12px;border:0;background:none;color:var(--texto);font:inherit;font-size:.95rem;text-decoration:underline;text-underline-offset:.35em;cursor:pointer}
 .pausa.chama{position:absolute;top:50%;left:50%;translate:-50% -50%;padding:10px 24px;border-radius:99px;background:var(--vinho);color:#fff;font-size:1rem;font-weight:500;text-decoration:none;white-space:nowrap;box-shadow:var(--sombra)}
 .pausa.chama::before{content:"";display:inline-block;margin-right:.6rem;border:solid transparent;border-width:.36rem 0 .36rem .6rem;border-left-color:currentColor}
@@ -202,6 +208,8 @@ svg.icone{width:1.2em;height:1.2em;flex:none}
 .compara:has(:focus-visible){outline:3px solid var(--claro);outline-offset:4px}
 .compara span{position:absolute;z-index:1;top:12px;left:12px;padding:3px 13px;border-radius:99px;background:rgb(42 11 18/.8);color:#fff;font-size:.9rem;pointer-events:none;transition:opacity .3s}
 .compara span+span{left:auto;right:12px;background:rgb(107 31 46/.94)}
+.clinica{grid-column:2/-1}
+.clinica img{flex:1;min-height:0;width:100%;aspect-ratio:2;object-fit:cover;border-radius:18px;box-shadow:0 30px 70px -36px #000}
 .alto .compara span+span{top:auto;bottom:12px}
 .sem-inicio input+span,.sem-fim input+span+span{opacity:0}
 .nota{margin-top:clamp(28px,4vw,44px);max-width:46rem;font-size:1rem;color:#DDC2B6}
@@ -237,8 +245,9 @@ svg.icone{width:1.2em;height:1.2em;flex:none}
 
 /* dúvidas */
 .duvidas{display:grid;grid-template-columns:.8fr 1.2fr;align-items:start;gap:clamp(28px,5vw,80px);padding:var(--respiro) var(--margem)}
-.duvidas h2{position:sticky;top:120px}
-.duvidas>div{border-top:1px solid var(--linha)}
+.lado{position:sticky;top:116px}
+.lado img{width:100%;max-width:400px;margin-top:28px;aspect-ratio:4/4.4;object-fit:cover;object-position:70% 30%;border-radius:var(--raio);box-shadow:var(--sombra)}
+.perguntas{border-top:1px solid var(--linha)}
 .duvidas details{border-bottom:1px solid var(--linha);interpolate-size:allow-keywords}
 .duvidas summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;cursor:pointer;list-style:none;font:500 1.5rem/1.2 var(--serifa);color:var(--tinta);transition:color .3s}
 .duvidas summary::-webkit-details-marker{display:none}
@@ -282,7 +291,7 @@ footer a{display:inline-block;padding:9px 0}
 .cookies button:hover{background:var(--areia)}
 
 /* números alinhados (o atalho "font" apaga este ajuste, por isso vem depois) */
-body,h1,h2,h3,summary,.motivos span,.plano strong,.dra dd,.nota-google b,.grade figcaption,.acende{font-variant-numeric:lining-nums}
+body,h1,h2,h3,summary,.motivos span,.plano strong,.dra dd,.nota-google b,.grade figcaption{font-variant-numeric:lining-nums}
 
 /* entrada ao rolar */
 .js .surge{opacity:0;transform:translateY(26px)}
@@ -304,12 +313,11 @@ body,h1,h2,h3,summary,.motivos span,.plano strong,.dra dd,.nota-google b,.grade 
   .barra nav a:not(.botao){padding:15px 4px;border-bottom:1px solid var(--linha);font-size:1.05rem}
   .barra nav a:not(.botao)::after{display:none}
   .barra nav .no-menu{display:inline-flex;margin-top:18px}
-  .topo,.tempo,.palco,.plano,.calma,.familia,.dra,.duvidas,.contato{grid-template-columns:minmax(0,1fr)}
+  .topo,.palco,.plano,.calma,.familia,.dra,.duvidas,.contato{grid-template-columns:minmax(0,1fr)}
   .topo{gap:26px}
   .arco{order:-1;width:min(66%,300px);margin-right:26px}
   .frase .botao{flex:1 1 100%}
-  .cena video,.cena .copia{width:min(82%,330px)}
-  .palco.inverte>:first-child,.plano .tela{order:-1}
+  .palco.inverte>:first-child,.plano .cena{order:-1}
   .motivos ul{grid-template-columns:minmax(0,1fr)}
   .motivos li:nth-child(2){border-top:0}
   .motivos a{padding:16px 0}
@@ -318,11 +326,13 @@ body,h1,h2,h3,summary,.motivos span,.plano strong,.dra dd,.nota-google b,.grade 
   .respira i:nth-child(3){inset:19%}
   .respira b{font-size:1.3rem}
   .grade{grid-template-columns:1fr 1fr;gap:26px 14px}
-  .grade figure:nth-child(1),.grade figure:nth-child(4){grid-column:1/-1;grid-row:auto}
+  .grade figure:nth-child(1),.grade figure:nth-child(4),.grade figure:nth-child(5){grid-column:1/-1;grid-row:auto}
   .grade .alto{grid-row:auto}
   .alto .compara{aspect-ratio:1/2}
   .dizem ul{grid-template-columns:minmax(0,1fr)}
-  .duvidas h2{position:static}
+  .lado{position:static}
+  .lado img{max-width:none;aspect-ratio:4/3.6}
+  .grade .clinica{grid-column:1/-1}
 }
 @media (max-width:600px){
   .texto .botao{width:100%}

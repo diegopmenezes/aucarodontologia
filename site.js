@@ -179,7 +179,7 @@ $$(".compara").forEach((c) => {
   if (olhoCasos) olhoCasos.observe(c);
 });
 
-// ---- Desenhos que começam sozinhos quando aparecem (frase que acende, linha dos passos, foto da sala).
+// ---- Desenhos que começam sozinhos quando aparecem (linha dos passos, foto da sala).
 // Valem também com "reduzir movimento": são curtos e não deslocam a página.
 {
   const entram = $$("[data-entra]");

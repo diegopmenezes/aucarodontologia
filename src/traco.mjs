@@ -55,4 +55,41 @@ const pontos = une(
   arco(363.5, 483.5, 389.5, 180, 40),
   curva([661.9, 233.1], [690, 266], [706, pe[1]], [pe[0] + 6, pe[1]]),
 );
-export const linhaTopo = `<svg class="traco" viewBox="0 0 727 955" aria-hidden="true" focusable="false"><defs><mask id="m-topo" maskUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2400"><path class="risca" d="${centro(pontos)}" pathLength="1" fill="none" stroke="#fff" stroke-width="40"/></mask></defs><path mask="url(#m-topo)" d="${fita(pontos, perfil(1, 9, 9, 7, 5, 3.4, 2.2))}"/><g class="traco-ampulheta" transform="translate(${X} ${Y}) scale(${E}) translate(-134 -24)">${viva}</g></svg>`;
+
+// No fim da linha a areia acaba de cair, o montinho vira os lábios e abre em sorriso.
+// Usa animação própria do SVG: começa sozinha, sem depender de vídeo nem do site.js.
+const N = 26;
+const amostra = (v) => Array.from({ length: N + 1 }, (_, i) => {
+  const passo = v.map((p, k) => (k ? Math.hypot(p[0] - v[k - 1][0], p[1] - v[k - 1][1]) : 0)), alvo = (passo.reduce((a, b) => a + b, 0) * i) / N;
+  let s = 0, k = 1; while (k < v.length - 1 && s + passo[k] < alvo) s += passo[k++];
+  const t = passo[k] ? Math.min(1, (alvo - s) / passo[k]) : 0;
+  return [v[k - 1][0] + (v[k][0] - v[k - 1][0]) * t, v[k - 1][1] + (v[k][1] - v[k - 1][1]) * t];
+});
+const monte = (() => {
+  const n = areiaBaixo.match(/-?[\d.]+/g).map(Number), v = [];
+  for (let i = 0; i + 1 < n.length; i += 2) if (i % 6 === 0) v.push([n[i], n[i + 1]]);
+  const xs = v.map((p) => p[0]), e = xs.indexOf(Math.min(...xs)), d = xs.indexOf(Math.max(...xs));
+  const anda = (a, b) => { const r = []; for (let i = a; ; i = (i + 1) % v.length) { r.push(v[i]); if (i === b) return r; } };
+  const ida = anda(e, d), volta = anda(d, e).reverse(), alto = (c) => c.reduce((s, p) => s + p[1], 0) / c.length;
+  return alto(ida) < alto(volta) ? [amostra(ida), amostra(volta)] : [amostra(volta), amostra(ida)];
+})();
+const BOCA = { x: 82, y: 210, l: 230 };
+const borda = (fundo, forma, arcoCupido = 0) => Array.from({ length: N + 1 }, (_, i) => {
+  const t = i / N, s = 4 * t * (1 - t);
+  return [BOCA.x + BOCA.l * t, BOCA.y + fundo * s ** forma + arcoCupido * (Math.exp(-(((t - 0.5) / 0.07) ** 2)) - 0.55 * Math.exp(-(((Math.abs(t - 0.5) - 0.13) / 0.08) ** 2)))];
+});
+const forma = (cima, baixo) => "M" + [...cima, ...[...baixo].reverse()].map((p) => p.map(f1).join(" ")).join("L") + "Z";
+const alto = borda(16, 0.9, 5), dente = borda(33, 0.85), beico = borda(66, 0.8), fim = borda(92, 0.72);
+const altoF = borda(24, 0.9, 5), meioF = borda(42, 0.85), fimF = borda(66, 0.75);
+const pilha = forma(...monte), T0 = 5.1; // segundos: a linha, a ampulheta e a areia vêm antes
+const vira = (fechado, aberto) => `<path d="${aberto}"><animate attributeName="d" begin="0s" dur="${T0}s" values="${pilha};${pilha}"/><animate attributeName="d" begin="${T0}s" dur="1.9s" fill="freeze" calcMode="spline" keyTimes="0;.5;.62;1" keySplines=".5 0 .2 1;0 0 1 1;.4 0 .2 1" values="${pilha};${fechado};${fechado};${aberto}"/></path>`;
+const surge = (inicio, dur, de = 0, ate = 1) => `<animate attributeName="opacity" begin="0s" dur="${inicio}s" values="${de};${de}"/><animate attributeName="opacity" begin="${inicio}s" dur="${dur}s" fill="freeze" values="${de};${ate}"/>`;
+const riscos = [0.17, 0.26, 0.37, 0.5, 0.63, 0.74, 0.83].map((t) => {
+  const i = t * N, em = (c) => { const k = Math.floor(i), f = i - k; return [c[k][0] + (c[k + 1][0] - c[k][0]) * f, c[k][1] + (c[k + 1][1] - c[k][1]) * f].map(f1).join(" "); };
+  return `M${em(dente)}L${em(beico)}`;
+}).join("");
+const estrela = `<g transform="translate(236 256)"><path class="estrela" d="M0-17Q2-2 17 0 2 2 0 17-2 2-17 0-2-2 0-17Z" transform="scale(0)"><animateTransform attributeName="transform" type="scale" begin="${T0 + 1.9}s" dur="2.4s" repeatCount="3" values="0;1;0;0" keyTimes="0;.18;.4;1"/></path></g>`;
+const sorriso = `<g class="traco-sorriso">${surge(T0, 0.01)}<path class="dentes" d="${forma(dente, beico)}"><animate attributeName="d" begin="0s" dur="${T0 + 1.18}s" values="${forma(meioF, meioF)};${forma(meioF, meioF)}"/><animate attributeName="d" begin="${T0 + 1.18}s" dur=".72s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1" values="${forma(meioF, meioF)};${forma(dente, beico)}"/>${surge(T0 + 1.1, 0.05)}</path><path class="riscos" d="${riscos}">${surge(T0 + 1.75, 0.5)}</path>${vira(forma(altoF, meioF), forma(alto, dente))}${vira(forma(meioF, fimF), forma(beico, fim))}${estrela}</g>`;
+// Quando o sorriso chega, a ponta da linha que virava a base da ampulheta recolhe até o canto da boca
+const ponta = pontos.filter((p) => p[0] > X + (BOCA.x + 3 - 134) * E && p[1] > 200);
+export const linhaTopo = `<svg class="traco" viewBox="0 0 727 955" aria-hidden="true" focusable="false"><defs><mask id="m-topo" maskUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2400"><path class="risca" d="${centro(pontos)}" pathLength="1" fill="none" stroke="#fff" stroke-width="40"/><path d="${centro(ponta)}" fill="none" stroke="#000" stroke-width="24">${surge(T0, 0.6)}</path></mask></defs><path mask="url(#m-topo)" d="${fita(pontos, perfil(1, 9, 9, 7, 5, 3.4, 2.2))}"/><g transform="translate(${X} ${Y}) scale(${E}) translate(-134 -24)"><g class="traco-ampulheta"><g opacity="0">${surge(T0 + 0.05, 0.7, 1, 0)}<use class="copo" href="#a-copo"/></g><g opacity="0">${surge(T0, 0.01, 1, 0)}<g class="cai-cima"><use href="#a-cima"/></g><g class="cai-baixo"><use href="#a-baixo"/></g><path class="cai-fio" d="M208.600 134V198"/></g></g>${sorriso}</g></svg>`;

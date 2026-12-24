@@ -24,7 +24,7 @@
 <link rel="icon" href="/img/icone.png" type="image/png">
 <link rel="preload" href="/fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fontes/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/dra-arco.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/dra-topo.webp" fetchpriority="high">
 <link rel="stylesheet" href="/estilo.css?v=[[V]]">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">[[SCHEMA]]</script>
@@ -65,17 +65,9 @@
   </div>
   <div class="arco">
     [[LINHA_TOPO]]
-    <div class="nicho"><img class="figura" src="/img/dra-arco.webp" width="860" height="1324" alt="{{Dra. Rafaela Aucar, cirurgiã-dentista||Dr. Rafaela Aucar, dentist}}" fetchpriority="high"></div>
-    <img class="figura figura-topo" src="/img/dra-arco.webp" width="860" height="1324" alt="" aria-hidden="true">
+    <div class="nicho"><img class="figura" src="/img/dra-topo.webp" width="816" height="1092" alt="{{Dra. Rafaela Aucar, cirurgiã-dentista||Dr. Rafaela Aucar, dentist}}" fetchpriority="high"></div>
+    <img class="figura figura-topo" src="/img/dra-topo.webp" width="816" height="1092" alt="" aria-hidden="true">
   </div>
-</section>
-
-<section class="tempo" aria-label="{{O seu tempo||Your time}}">
-  <div class="cena">
-    <video muted loop playsinline preload="none" poster="/img/topo-m.webp" data-filme="topo-m" width="800" height="888" aria-label="{{Animação: a ampulheta da logo, feita de pontos de luz, vira um sorriso||Animation: the hourglass in the logo, made of points of light, turns into a smile}}"></video>
-    <button class="pausa" type="button" data-pausa data-pausar="{{Pausar animações||Pause animations}}" data-tocar="{{Tocar animações||Play animations}}" hidden>{{Pausar animações||Pause animations}}</button>
-  </div>
-  <p class="acende" data-entra>[[ACENDE:{{A ampulheta do nosso logo lembra o que levamos a sério: <em>o seu tempo.</em> Cada tratamento é planejado individualmente, respeitando a singularidade de quem está na cadeira.||The hourglass in our logo stands for something we take seriously: <em>your time.</em> Each treatment is planned individually, respecting the person in the chair.}}]]</p>
 </section>
 
 <section class="motivos" id="tratamentos" aria-labelledby="t-motivos">
@@ -119,10 +111,13 @@
       <a class="botao" data-contato="whatsapp" href="[[WA:{{Olá! Quero saber sobre o planejamento em 3D e o mockup do sorriso.||Hello! I would like to know about 3D planning and the smile mockup.}}]]">[[ZAP]]{{Quero ver meu planejamento||I want to see my plan}}</a>
       <p class="ressalva">{{O mockup é uma simulação para planejar e conversar, não uma promessa de resultado.||The mockup is a simulation for planning and discussion, not a promise of results.}}</p>
     </div>
-    <figure class="tela">
-      <video muted loop playsinline preload="none" poster="/img/plano.webp" data-filme="plano" width="720" height="720" aria-label="{{Animação em 3D: a boca escaneada, com dentes faltando, dá lugar ao sorriso planejado||3D animation: the scanned mouth, with missing teeth, gives way to the planned smile}}"></video>
-      <figcaption><span>{{escaneamento||scan}}</span><span>{{mockup||mockup}}</span></figcaption>
-    </figure>
+    <div class="cena">
+      <figure class="tela">
+        <video muted loop playsinline preload="none" poster="/img/plano.webp" data-filme="plano" width="720" height="720" aria-label="{{Animação em 3D: a boca escaneada, com dentes faltando, dá lugar ao sorriso planejado||3D animation: the scanned mouth, with missing teeth, gives way to the planned smile}}"></video>
+        <figcaption><span>{{escaneamento||scan}}</span><span>{{mockup||mockup}}</span></figcaption>
+      </figure>
+      <button class="pausa" type="button" data-pausa data-pausar="{{Pausar animações||Pause animations}}" data-tocar="{{Tocar animações||Play animations}}" hidden>{{Pausar animações||Pause animations}}</button>
+    </div>
   </section>
 
   <article class="palco inverte" id="t2">
@@ -182,6 +177,7 @@
   </div>
   <div class="grade">
 [[CASOS]]
+    <figure class="largo clinica"><img src="/img/atendimento.webp" width="720" height="360" loading="lazy" alt="{{Equipe atendendo um paciente sob a luz do consultório||The team treating a patient under the clinic light}}"><figcaption>{{Atendimento na clínica||Care at the clinic}}</figcaption></figure>
   </div>
   <p class="nota">{{Casos realizados pela Dra. Rafaela Sant'Ana Aucar[[CRO]]. Cada pessoa responde de um jeito: as imagens não são promessa de resultado.||Cases treated by Dr. Rafaela Sant'Ana Aucar[[CRO]]. Every person responds differently: the images do not promise results.}}</p>
 </section>
@@ -189,12 +185,13 @@
 <section class="dra" id="dra-rafaela" aria-labelledby="t-dra">
   <div class="fotos" data-entra>
     <figure class="sala"><img src="/img/sala-mar.webp" width="854" height="1067" loading="lazy" alt="{{Consultório da Aucar em Ipanema, com janela grande e vista para o mar||Aucar clinic in Ipanema, with a large window and sea view}}"></figure>
-    <figure class="pessoa"><img src="/img/dra-foto.webp" width="619" height="825" loading="lazy" alt="{{Dra. Rafaela Aucar sentada no consultório||Dr. Rafaela Aucar sitting in her clinic}}"></figure>
+    <figure class="pessoa"><img src="/img/dra-olhar.webp" width="720" height="960" loading="lazy" alt="{{Dra. Rafaela Aucar sentada no consultório||Dr. Rafaela Aucar sitting in her clinic}}"></figure>
   </div>
   <div class="texto">
     <h2 id="t-dra">{{Dra. Rafaela Aucar||Dr. Rafaela Aucar}}</h2>
     <p class="cargo">Rafaela Sant'Ana Aucar<br>{{Cirurgiã-dentista||Dentist}}[[CRO]]</p>
     <p>{{A Aucar Odontologia & Saúde une tecnologia e atendimento próximo, em um consultório com vista para o mar de Ipanema.||Aucar Odontologia & Saúde brings together technology and close, personal care, in an office overlooking the sea in Ipanema.}}</p>
+    <p>{{A ampulheta do nosso logo lembra o que levamos a sério: <em>o seu tempo.</em> Cada tratamento é planejado individualmente, respeitando a singularidade de quem está na cadeira.||The hourglass in our logo stands for something we take seriously: <em>your time.</em> Each treatment is planned individually, respecting the person in the chair.}}</p>
     <dl>
       <div><dt>{{anos de experiência||years of experience}}</dt><dd><span data-conta="20">20</span>+</dd></div>
       <div><dt>{{pacientes atendidos||patients seen}}</dt><dd><span data-conta="3">3</span>{{ mil||k}}+</dd></div>
@@ -218,8 +215,11 @@
 </section>
 
 <section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
-  <h2 id="t-duvidas">{{Dúvidas comuns||Common questions}}</h2>
-  <div>
+  <div class="lado">
+    <h2 id="t-duvidas">{{Dúvidas comuns||Common questions}}</h2>
+    <img src="/img/dra-riso.webp" width="880" height="1100" loading="lazy" alt="{{Dra. Rafaela Aucar rindo no consultório||Dr. Rafaela Aucar laughing in her clinic}}">
+  </div>
+  <div class="perguntas">
 [[FAQ]]
   </div>
 </section>

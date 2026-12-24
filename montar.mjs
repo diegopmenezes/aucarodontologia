@@ -18,6 +18,7 @@ const CASOS = [
   ["caso-3", "Reabilitação||Rehabilitation", 400, 800],
   ["caso-4", "Design do sorriso||Smile design", 400, 800],
   ["caso-2", "Lentes de contato dental||Veneers", 800, 400],
+  ["caso-5", "Reabilitação do sorriso||Smile rehabilitation", 800, 400],
 ];
 
 const FAQ = [
@@ -70,8 +71,6 @@ function schema(i) {
 const caso = ([id, nome, w, h], i) => { const n = lado(nome, i), a = lado("diagnóstico||diagnosis", i), b = lado("conclusão||completed", i);
   return `    <figure class="${w > h ? "largo" : "alto"}"><div class="compara" style="--x:50%"><img src="/img/${id}-conclusao.webp" width="${w}" height="${h}" loading="lazy" alt="${n}: ${b}"><img class="cima" src="/img/${id}-inicio.webp" width="${w}" height="${h}" loading="lazy" alt="${n}: ${a}"><input type="range" min="0" max="100" value="50" aria-label="${lado("Comparar o caso de||Compare the case:", i)} ${n.toLowerCase()}"><span aria-hidden="true">${a}</span><span aria-hidden="true">${b}</span></div><figcaption>${n}</figcaption></figure>`; };
 
-// Frase que acende: cada palavra ganha a sua vez (--n) e as marcas <em> ficam por fora
-const acende = (s) => { let n = 0; return s.split(/(<[^>]+>|\s+)/).map((p) => (!p || /^(<|\s)/.test(p) ? p : `<span style="--n:${n++}">${p}</span>`)).join(""); };
 const PECAS = { SIMBOLOS: simbolos, MARCA: marca, LINHA_TOPO: linhaTopo, AMPULHETA: ampulheta, LOGO: logoCompleta, ZAP: icone("zap"), SETA: icone("seta") };
 
 const fonte = fs.readFileSync("src/pagina.html", "utf8");
@@ -79,7 +78,6 @@ const fonte = fs.readFileSync("src/pagina.html", "utf8");
 const versao = createHash("sha256").update(fs.readFileSync("estilo.css")).update(fs.readFileSync("site.js")).digest("hex").slice(0, 8);
 for (const [i, { lang, base, locale, saida }] of LINGUAS.entries()) {
   const html = fonte.replace(/\{\{([\s\S]*?)\}\}/g, (_, s) => lado(s, i))
-    .replace(/\[\[ACENDE:([\s\S]*?)\]\]/g, (_, s) => acende(s))
     .replace(/\[\[([A-Z_]+)\]\]/g, (m, nome) => PECAS[nome] ?? m)
     .replace(/\[\[WA:(.*?)\]\]/g, (_, m) => `https://wa.me/${DADOS.whatsapp}?text=${encodeURIComponent(m)}`)
     .replaceAll("[[URL]]", DADOS.url).replaceAll("[[LANG]]", lang).replaceAll("[[BASE]]", base).replaceAll("[[LOCALE]]", locale).replace("[[IDIOMAS]]", idiomas(i)).replaceAll("[[V]]", versao).replaceAll("[[CRO]]", cro).replaceAll("[[CRO_CLINICA]]", DADOS.croClinica ? `, ${DADOS.croClinica}` : "")

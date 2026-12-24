@@ -30,8 +30,6 @@ export default {
   "Pausar animações": "Pausar animaciones",
   "Tocar animações": "Reproducir animaciones",
   // Tempo
-  "O seu tempo": "Su tiempo",
-  "Animação: a ampulheta da logo, feita de pontos de luz, vira um sorriso": "Animación: el reloj de arena del logo, hecho de puntos de luz, se convierte en una sonrisa",
   "A ampulheta do nosso logo lembra o que levamos a sério: <em>o seu tempo.</em> Cada tratamento é planejado individualmente, respeitando a singularidade de quem está na cadeira.": "El reloj de arena de nuestro logo recuerda lo que tomamos en serio: <em>su tiempo.</em> Cada tratamiento se planifica de forma individual, respetando la singularidad de quien está en el sillón.",
   // Motivos
   "O que você quer resolver?": "¿Qué quiere resolver?",
@@ -113,6 +111,10 @@ export default {
   "Comparar o caso de": "Comparar el caso de",
   "Implantes": "Implantes",
   "Reabilitação": "Rehabilitación",
+  "Reabilitação do sorriso": "Rehabilitación de la sonrisa",
+  "Equipe atendendo um paciente sob a luz do consultório": "El equipo atiende a un paciente bajo la luz del consultorio",
+  "Atendimento na clínica": "Atención en la clínica",
+  "Dra. Rafaela Aucar rindo no consultório": "Dra. Rafaela Aucar riendo en el consultorio",
   "Design do sorriso": "Diseño de sonrisa",
   "Lentes de contato dental": "Carillas dentales",
   // Dra.
