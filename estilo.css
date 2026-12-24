@@ -39,7 +39,7 @@ svg.icone{width:1.2em;height:1.2em;flex:none}
 .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 
 /* barra */
-.barra{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:30px;min-height:84px;padding:0 var(--margem);background:rgb(252 249 247/.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.barra{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:30px;min-height:84px;padding:0 var(--margem);background:rgb(252 249 247/.98);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
 .barra.rolou{border-color:var(--linha);box-shadow:0 10px 30px -26px rgb(74 19 31/.7)}
 .marca{display:inline-flex;align-items:center;min-height:44px;margin-right:auto}
 .marca-svg{display:block;width:clamp(116px,11vw,138px);height:auto;fill:var(--vinho)}
@@ -168,9 +168,9 @@ svg.icone{width:1.2em;height:1.2em;flex:none}
 .calma{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(28px,6vw,96px);padding:var(--respiro) var(--margem);background:radial-gradient(90% 120% at 26% 0,#F3E5DD 0,var(--rose) 48%,#DFC5B8 100%)}
 .respira{position:relative;aspect-ratio:1;width:min(100%,25rem);justify-self:center;display:grid;place-items:center}
 .respira i{position:absolute;inset:0;border-radius:50%;background:var(--vinho);opacity:.14;animation:respira 8s ease-in-out infinite}
-.respira i:nth-child(2){inset:14%;opacity:.28;animation-delay:.12s}
-.respira i:nth-child(3){inset:29%;opacity:1;animation-delay:.24s}
-.respira b{position:relative;color:#FBEDE6;font:italic 500 1.6rem/1 var(--serifa)}
+.respira i:nth-child(2){inset:11%;opacity:.28;animation-delay:.12s}
+.respira i:nth-child(3){inset:23%;opacity:1;animation-delay:.24s}
+.respira b{position:relative;color:#FBEDE6;font:italic 500 1.5rem/1 var(--serifa);white-space:nowrap}
 @keyframes respira{0%,100%{transform:scale(.72)}50%{transform:scale(1)}}
 .parado .respira i{animation-play-state:paused}
 .calma .texto p{color:var(--tinta)}
@@ -314,7 +314,9 @@ body,h1,h2,h3,summary,.motivos span,.plano strong,.dra dd,.nota-google b,.grade 
   .motivos li:nth-child(2){border-top:0}
   .motivos a{padding:16px 0}
   .fotos{justify-self:center}
-  .respira{width:min(74%,18rem)}
+  .respira{width:min(84%,19rem)}
+  .respira i:nth-child(3){inset:19%}
+  .respira b{font-size:1.3rem}
   .grade{grid-template-columns:1fr 1fr;gap:26px 14px}
   .grade figure:nth-child(1),.grade figure:nth-child(4){grid-column:1/-1;grid-row:auto}
   .grade .alto{grid-row:auto}

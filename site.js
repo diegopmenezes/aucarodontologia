@@ -184,7 +184,7 @@ $$(".compara").forEach((c) => {
 {
   const entram = $$("[data-entra]");
   if ("IntersectionObserver" in window) {
-    const olho = new IntersectionObserver((L) => L.filter((e) => e.isIntersecting).forEach((e) => { e.target.classList.add("visto"); olho.unobserve(e.target); }), { rootMargin: "0px 0px -18% 0px" });
+    const olho = new IntersectionObserver((L) => L.filter((e) => e.isIntersecting).forEach((e) => { e.target.classList.add("visto"); olho.unobserve(e.target); }), { rootMargin: "0px 0px -10% 0px" });
     entram.forEach((a) => olho.observe(a));
   } else entram.forEach((a) => a.classList.add("visto"));
 }
